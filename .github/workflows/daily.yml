@@ -1,29 +1,32 @@
 name: daily-intelligence
 on:
-  schedule: [{cron: '0 23 * * *'}]   # 04:30 IST
+  schedule: [{cron: '0 23 * * *'}]   # about 04:30 IST
   workflow_dispatch: {}
-permissions: {contents: read, pages: write, id-token: write}
-concurrency: {group: pages, cancel-in-progress: false}
+permissions: {contents: write}
+concurrency: {group: daily, cancel-in-progress: false}
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: gh-pages, path: site, fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install edge-tts cryptography feedparser requests
-      - run: python family/build_day.py   # collect, write (DI_AI), voices m+f, encrypt -> site/
+      - run: pip install edge-tts cryptography
+      - name: write stories
+        run: python family/daily_content.py content.json --max 7
         env:
-          DI_AI: ${{ vars.DI_AI || 'none' }}
-          FAMILY_KEY: ${{ secrets.FAMILY_KEY }}
+          DI_AI: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      - uses: actions/upload-pages-artifact@v3
-        with: {path: site}
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment: {name: github-pages}
-    steps: [{uses: actions/deploy-pages@v4}]
+      - name: build audio and encrypt
+        run: python family/build_day.py content.json site
+        env:
+          FAMILY_KEY: ${{ secrets.FAMILY_KEY }}
+      - name: publish encrypted site
+        run: |
+          cd site && rm -rf .git && touch .nojekyll
+          git init -q -b gh-pages && git config user.name daily-bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -qm "daily build" 
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

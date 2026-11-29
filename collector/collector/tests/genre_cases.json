@@ -1,0 +1,375 @@
+[
+ {
+  "title": "BMC to redevelop Dharavi chawls, 300 families shifted",
+  "source_genres": [
+   "mumbai",
+   "infra"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "mumbai",
+   "infra"
+  ]
+ },
+ {
+  "title": "Mumbai local trains delayed after signal failure at Dadar",
+  "source_genres": [
+   "mumbai",
+   "infra"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "mumbai",
+   "infra"
+  ]
+ },
+ {
+  "title": "Pune man held for cyber fraud of Rs 2 crore",
+  "source_genres": [
+   "india"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "mumbai",
+   "tech",
+   "india"
+  ]
+ },
+ {
+  "title": "Fadnavis announces new cabinet expansion date",
+  "source_genres": [
+   "india",
+   "politics"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "politics",
+   "mumbai"
+  ]
+ },
+ {
+  "title": "Rohit Sharma returns as Mumbai Indians captain",
+  "source_genres": [
+   "india"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "sports"
+  ]
+ },
+ {
+  "title": "Sensex falls 400 points as IT stocks drag",
+  "source_genres": [
+   "business"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "business"
+  ]
+ },
+ {
+  "title": "RBI keeps repo rate unchanged at 6.5%",
+  "source_genres": [
+   "business"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "business"
+  ]
+ },
+ {
+  "title": "Supreme Court refuses urgent listing of plea against film release",
+  "source_genres": [
+   "india",
+   "politics"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "politics",
+   "entertainment",
+   "india"
+  ]
+ },
+ {
+  "title": "ISRO to launch navigation satellite next month",
+  "source_genres": [
+   "india"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "science"
+  ]
+ },
+ {
+  "title": "Delhi AQI turns severe, schools shut",
+  "source_genres": [
+   "india"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "environment",
+   "education",
+   "india"
+  ]
+ },
+ {
+  "title": "Apple launches new iPhone with faster chip",
+  "source_genres": [
+   "tech"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "tech"
+  ]
+ },
+ {
+  "title": "India beat Australia by 5 wickets in second T20",
+  "source_genres": [
+   "sports"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "sports"
+  ]
+ },
+ {
+  "title": "WHO warns of rise in dengue cases across South Asia",
+  "source_genres": [
+   "world"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "health",
+   "world"
+  ]
+ },
+ {
+  "title": "NEET result declared, topper scores 720",
+  "source_genres": [
+   "education"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "education"
+  ]
+ },
+ {
+  "title": "Ukraine drone strike hits Russian refinery",
+  "source_genres": [
+   "world"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "world"
+  ]
+ },
+ {
+  "title": "Viral video claiming flood in city is from 2019, fact check",
+  "source_genres": [
+   "factcheck"
+  ],
+  "type": "factcheck",
+  "acceptable": [
+   "factcheck"
+  ]
+ },
+ {
+  "title": "Bullet train project: land acquisition in Palghar completed",
+  "source_genres": [
+   "india"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "infra",
+   "mumbai"
+  ]
+ },
+ {
+  "title": "Netflix drops trailer of new web series starring Bollywood actor",
+  "source_genres": [
+   "entertainment"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "entertainment"
+  ]
+ },
+ {
+  "title": "Global warming: 2026 set to be among hottest years, study finds",
+  "source_genres": [
+   "world"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "environment",
+   "science"
+  ]
+ },
+ {
+  "title": "Metro line 3 extension gets approval",
+  "source_genres": [
+   "mumbai",
+   "infra"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "infra",
+   "mumbai"
+  ]
+ },
+ {
+  "title": "Gujarat govt announces new industrial policy",
+  "source_genres": [
+   "india"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "india",
+   "business",
+   "politics"
+  ]
+ },
+ {
+  "title": "Startup raises $20 million in funding round led by VCs",
+  "source_genres": [
+   "business"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "business",
+   "tech"
+  ]
+ },
+ {
+  "title": "Modi to address Parliament on winter session opening",
+  "source_genres": [
+   "india",
+   "politics"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "politics",
+   "india"
+  ]
+ },
+ {
+  "title": "Bollywood singer to perform live concert in Mumbai",
+  "source_genres": [
+   "entertainment"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "entertainment"
+  ]
+ },
+ {
+  "title": "China and India hold border talks in Beijing",
+  "source_genres": [
+   "world"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "world",
+   "india",
+   "politics"
+  ]
+ },
+ {
+  "title": "Hospital in Thane fined over medical negligence",
+  "source_genres": [
+   "india"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "health",
+   "mumbai"
+  ]
+ },
+ {
+  "title": "Share price highlights today ITC",
+  "source_genres": [
+   "business"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "business"
+  ]
+ },
+ {
+  "title": "Heatwave alert for Vidarbha as monsoon withdraws",
+  "source_genres": [
+   "india"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "environment",
+   "mumbai"
+  ]
+ },
+ {
+  "title": "Football: Chelsea win 3-1 in Premier League",
+  "source_genres": [
+   "sports"
+  ],
+  "type": "broadcaster",
+  "acceptable": [
+   "sports"
+  ]
+ },
+ {
+  "title": "AI chatbot leaks user data in cyber breach",
+  "source_genres": [
+   "tech"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "tech"
+  ]
+ },
+ {
+  "title": "College admissions: Mumbai University releases merit list",
+  "source_genres": [
+   "mumbai"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "education",
+   "mumbai"
+  ]
+ },
+ {
+  "title": "France slips into technical recession as S&P cuts outlook",
+  "source_genres": [
+   "india"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "world",
+   "business"
+  ]
+ },
+ {
+  "title": "Ozone hole largest in a decade yet on track to shrink",
+  "source_genres": [
+   "tech",
+   "science"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "environment",
+   "science"
+  ]
+ },
+ {
+  "title": "Diljit Dosanjh concert at Mahalaxmi Race Course: security plan",
+  "source_genres": [
+   "mumbai",
+   "infra"
+  ],
+  "type": "newspaper",
+  "acceptable": [
+   "entertainment",
+   "mumbai"
+  ]
+ }
+]

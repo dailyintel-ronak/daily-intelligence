@@ -1,0 +1,8 @@
+{"_note": "Manual and script-updated counters. Rs 0 rule: when a limit is reached, stop and wait for the reset. Never buy credits.",
+ "date": null,
+ "providers": {
+  "gemini_free": {"status": "not signed up", "limit_note": "check AI Studio rate limits page before first use", "used_today": 0, "data_rule": "public news text only, no personal data"},
+  "edge_tts": {"status": "unofficial, candidate", "used_today": 0},
+  "mms_tts": {"status": "runs locally, CC-BY-NC", "used_today": 0},
+  "github_actions_private": {"status": "no account yet", "minutes_used_month": 0}
+ }}

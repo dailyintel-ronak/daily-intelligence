@@ -1,0 +1,940 @@
+{
+ "note": "Source registry. terms_checked is false until the publisher terms have been read. Reuters, AP and ISRO have no official public RSS feed found, so they are not listed as feeds yet. terms_checked true means the terms page was read (see terms_note), not that reuse is permitted. Most read terms are personal non-commercial only and bar translation and derivative works.",
+ "genres": [
+  "top",
+  "mumbai",
+  "india",
+  "world",
+  "business",
+  "politics",
+  "tech",
+  "science",
+  "sports",
+  "health",
+  "education",
+  "environment",
+  "entertainment",
+  "factcheck",
+  "infra"
+ ],
+ "sources": [
+  {
+   "id": "hindu-national",
+   "publisher": "The Hindu",
+   "url": "https://www.thehindu.com/news/national/feeder/default.rss",
+   "genres": [
+    "india",
+    "politics"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Read earlier (Report 07): nothing specific on RSS; unclear."
+  },
+  {
+   "id": "hindu-intl",
+   "publisher": "The Hindu",
+   "url": "https://www.thehindu.com/news/international/feeder/default.rss",
+   "genres": [
+    "world"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Read earlier (Report 07): nothing specific on RSS; unclear."
+  },
+  {
+   "id": "hindu-biz",
+   "publisher": "The Hindu",
+   "url": "https://www.thehindu.com/business/feeder/default.rss",
+   "genres": [
+    "business"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Read earlier (Report 07): nothing specific on RSS; unclear."
+  },
+  {
+   "id": "hindu-sport",
+   "publisher": "The Hindu",
+   "url": "https://www.thehindu.com/sport/feeder/default.rss",
+   "genres": [
+    "sports"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Read earlier (Report 07): nothing specific on RSS; unclear."
+  },
+  {
+   "id": "hindu-scitech",
+   "publisher": "The Hindu",
+   "url": "https://www.thehindu.com/sci-tech/feeder/default.rss",
+   "genres": [
+    "tech",
+    "science"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Read earlier (Report 07): nothing specific on RSS; unclear."
+  },
+  {
+   "id": "hindu-edu",
+   "publisher": "The Hindu",
+   "url": "https://www.thehindu.com/education/feeder/default.rss",
+   "genres": [
+    "education"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Read earlier (Report 07): nothing specific on RSS; unclear."
+  },
+  {
+   "id": "hindu-ent",
+   "publisher": "The Hindu",
+   "url": "https://www.thehindu.com/entertainment/feeder/default.rss",
+   "genres": [
+    "entertainment"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Read earlier (Report 07): nothing specific on RSS; unclear."
+  },
+  {
+   "id": "hindu-env",
+   "publisher": "The Hindu",
+   "url": "https://www.thehindu.com/sci-tech/energy-and-environment/feeder/default.rss",
+   "genres": [
+    "environment"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Read earlier (Report 07): nothing specific on RSS; unclear."
+  },
+  {
+   "id": "ie-india",
+   "publisher": "The Indian Express",
+   "url": "https://indianexpress.com/section/india/feed/",
+   "genres": [
+    "india",
+    "politics"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, indianexpress.com/terms-and-conditions)"
+  },
+  {
+   "id": "ie-world",
+   "publisher": "The Indian Express",
+   "url": "https://indianexpress.com/section/world/feed/",
+   "genres": [
+    "world"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, indianexpress.com/terms-and-conditions)"
+  },
+  {
+   "id": "ie-mumbai",
+   "publisher": "The Indian Express",
+   "url": "https://indianexpress.com/section/cities/mumbai/feed/",
+   "genres": [
+    "mumbai",
+    "infra"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, indianexpress.com/terms-and-conditions)"
+  },
+  {
+   "id": "ie-sports",
+   "publisher": "The Indian Express",
+   "url": "https://indianexpress.com/section/sports/feed/",
+   "genres": [
+    "sports"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, indianexpress.com/terms-and-conditions)"
+  },
+  {
+   "id": "ie-tech",
+   "publisher": "The Indian Express",
+   "url": "https://indianexpress.com/section/technology/feed/",
+   "genres": [
+    "tech"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, indianexpress.com/terms-and-conditions)"
+  },
+  {
+   "id": "ie-edu",
+   "publisher": "The Indian Express",
+   "url": "https://indianexpress.com/section/education/feed/",
+   "genres": [
+    "education"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, indianexpress.com/terms-and-conditions)"
+  },
+  {
+   "id": "ie-ent",
+   "publisher": "The Indian Express",
+   "url": "https://indianexpress.com/section/entertainment/feed/",
+   "genres": [
+    "entertainment"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, indianexpress.com/terms-and-conditions)"
+  },
+  {
+   "id": "ie-explained",
+   "publisher": "The Indian Express",
+   "url": "https://indianexpress.com/section/explained/feed/",
+   "genres": [
+    "top",
+    "india",
+    "world"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, indianexpress.com/terms-and-conditions)"
+  },
+  {
+   "id": "ie-health",
+   "publisher": "The Indian Express",
+   "url": "https://indianexpress.com/section/lifestyle/health/feed/",
+   "genres": [
+    "health"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, indianexpress.com/terms-and-conditions)"
+  },
+  {
+   "id": "ie-pol",
+   "publisher": "The Indian Express",
+   "url": "https://indianexpress.com/section/political-pulse/feed/",
+   "genres": [
+    "politics"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, indianexpress.com/terms-and-conditions)"
+  },
+  {
+   "id": "scroll",
+   "publisher": "Scroll.in",
+   "url": "https://feeds.feedburner.com/ScrollinArticles.rss",
+   "genres": [
+    "india",
+    "politics",
+    "entertainment"
+   ],
+   "access": "rss",
+   "type": "digital",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only (scroll.in/terms, read 28 Nov 2026). No feed licence found."
+  },
+  {
+   "id": "ht-india",
+   "publisher": "Hindustan Times",
+   "url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml",
+   "genres": [
+    "india",
+    "politics"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, hindustantimes.com/terms-of-use)"
+  },
+  {
+   "id": "ht-world",
+   "publisher": "Hindustan Times",
+   "url": "https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml",
+   "genres": [
+    "world"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, hindustantimes.com/terms-of-use)"
+  },
+  {
+   "id": "ht-mumbai",
+   "publisher": "Hindustan Times",
+   "url": "https://www.hindustantimes.com/feeds/rss/cities/mumbai-news/rssfeed.xml",
+   "genres": [
+    "mumbai",
+    "infra"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, hindustantimes.com/terms-of-use)"
+  },
+  {
+   "id": "ht-sports",
+   "publisher": "Hindustan Times",
+   "url": "https://www.hindustantimes.com/feeds/rss/sports/rssfeed.xml",
+   "genres": [
+    "sports"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, hindustantimes.com/terms-of-use)"
+  },
+  {
+   "id": "ht-biz",
+   "publisher": "Hindustan Times",
+   "url": "https://www.hindustantimes.com/feeds/rss/business/rssfeed.xml",
+   "genres": [
+    "business"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, hindustantimes.com/terms-of-use)"
+  },
+  {
+   "id": "ht-edu",
+   "publisher": "Hindustan Times",
+   "url": "https://www.hindustantimes.com/feeds/rss/education/rssfeed.xml",
+   "genres": [
+    "education"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, hindustantimes.com/terms-of-use)"
+  },
+  {
+   "id": "ht-ent",
+   "publisher": "Hindustan Times",
+   "url": "https://www.hindustantimes.com/feeds/rss/entertainment/rssfeed.xml",
+   "genres": [
+    "entertainment"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, hindustantimes.com/terms-of-use)"
+  },
+  {
+   "id": "ht-tech",
+   "publisher": "Hindustan Times",
+   "url": "https://www.hindustantimes.com/feeds/rss/technology/rssfeed.xml",
+   "genres": [
+    "tech"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, hindustantimes.com/terms-of-use)"
+  },
+  {
+   "id": "midday-mumbai",
+   "publisher": "Mid-Day",
+   "url": "https://www.mid-day.com/Resources/midday/rss/mumbai-news.xml",
+   "genres": [
+    "mumbai",
+    "infra"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": false,
+   "enabled": true,
+   "terms_note": "Only privacy policy and a user-content PDF found; no site terms read. UNREAD."
+  },
+  {
+   "id": "fpj",
+   "publisher": "Free Press Journal",
+   "url": "https://www.freepressjournal.in/stories.rss",
+   "genres": [
+    "india"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "General feed, not Mumbai-only; section comes from keywords.",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Disclaimer: no download, reproduction, adaptation or translation without prior permission (freepressjournal.in/disclaimer, read 28 Nov 2026)."
+  },
+  {
+   "id": "mint",
+   "publisher": "Mint",
+   "url": "https://www.livemint.com/rss/news",
+   "genres": [
+    "business",
+    "india"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (HT Media terms cover livemint.com and RSS feeds; read 27 Nov 2026, livemint.com/terms-of-use)"
+  },
+  {
+   "id": "mint-markets",
+   "publisher": "Mint",
+   "url": "https://www.livemint.com/rss/markets",
+   "genres": [
+    "business"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (HT Media terms cover livemint.com and RSS feeds; read 27 Nov 2026, livemint.com/terms-of-use)"
+  },
+  {
+   "id": "mint-tech",
+   "publisher": "Mint",
+   "url": "https://www.livemint.com/rss/technology",
+   "genres": [
+    "tech"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (HT Media terms cover livemint.com and RSS feeds; read 27 Nov 2026, livemint.com/terms-of-use)"
+  },
+  {
+   "id": "bs-top",
+   "publisher": "Business Standard",
+   "url": "https://www.business-standard.com/rss/home_page_top_stories.rss",
+   "genres": [
+    "business",
+    "india"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Content for general information; terms bar scraping by automated means (read 27 Nov 2026, business-standard.com/terms-conditions)"
+  },
+  {
+   "id": "bs-markets",
+   "publisher": "Business Standard",
+   "url": "https://www.business-standard.com/rss/markets-106.rss",
+   "genres": [
+    "business"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Content for general information; terms bar scraping by automated means (read 27 Nov 2026, business-standard.com/terms-conditions)"
+  },
+  {
+   "id": "et-top",
+   "publisher": "The Economic Times",
+   "url": "https://economictimes.indiatimes.com/rssfeedstopstories.cms",
+   "genres": [
+    "business",
+    "india"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, economictimes.indiatimes.com/terms-conditions)"
+  },
+  {
+   "id": "et-markets",
+   "publisher": "The Economic Times",
+   "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+   "genres": [
+    "business"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, economictimes.indiatimes.com/terms-conditions)"
+  },
+  {
+   "id": "et-tech",
+   "publisher": "The Economic Times",
+   "url": "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
+   "genres": [
+    "tech"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; terms bar copying, adapting, translating, derivative works and automated scraping. Feed use not expressly allowed. (read 27 Nov 2026, economictimes.indiatimes.com/terms-conditions)"
+  },
+  {
+   "id": "moneycontrol",
+   "publisher": "Moneycontrol",
+   "url": "https://www.moneycontrol.com/rss/latestnews.xml",
+   "genres": [
+    "business"
+   ],
+   "access": "rss",
+   "type": "digital",
+   "reliability_note": "DISABLED: Feed newest item dated April 2024. Stale.",
+   "terms_checked": true,
+   "enabled": false,
+   "terms_note": "Bars repeat, copy, republish, bots and scrapers without written authorisation (moneycontrol.com/cdata/termsofuse.php, read 28 Nov 2026). Feed disabled (stale) anyway."
+  },
+  {
+   "id": "bbc-world",
+   "publisher": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+   "genres": [
+    "world"
+   ],
+   "access": "rss",
+   "type": "broadcaster",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "RSS may be shown unchanged with BBC News credit and link; no plucking metadata (Report 07)."
+  },
+  {
+   "id": "bbc-india",
+   "publisher": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+   "genres": [
+    "india",
+    "world"
+   ],
+   "access": "rss",
+   "type": "broadcaster",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "RSS may be shown unchanged with BBC News credit and link; no plucking metadata (Report 07)."
+  },
+  {
+   "id": "bbc-health",
+   "publisher": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+   "genres": [
+    "health"
+   ],
+   "access": "rss",
+   "type": "broadcaster",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "RSS may be shown unchanged with BBC News credit and link; no plucking metadata (Report 07)."
+  },
+  {
+   "id": "bbc-sci",
+   "publisher": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+   "genres": [
+    "science",
+    "environment"
+   ],
+   "access": "rss",
+   "type": "broadcaster",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "RSS may be shown unchanged with BBC News credit and link; no plucking metadata (Report 07)."
+  },
+  {
+   "id": "bbc-tech",
+   "publisher": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+   "genres": [
+    "tech"
+   ],
+   "access": "rss",
+   "type": "broadcaster",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "RSS may be shown unchanged with BBC News credit and link; no plucking metadata (Report 07)."
+  },
+  {
+   "id": "bbc-biz",
+   "publisher": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+   "genres": [
+    "business",
+    "world"
+   ],
+   "access": "rss",
+   "type": "broadcaster",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "RSS may be shown unchanged with BBC News credit and link; no plucking metadata (Report 07)."
+  },
+  {
+   "id": "bbc-ent",
+   "publisher": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+   "genres": [
+    "entertainment"
+   ],
+   "access": "rss",
+   "type": "broadcaster",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "RSS may be shown unchanged with BBC News credit and link; no plucking metadata (Report 07)."
+  },
+  {
+   "id": "bbc-edu",
+   "publisher": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/education/rss.xml",
+   "genres": [
+    "education"
+   ],
+   "access": "rss",
+   "type": "broadcaster",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "RSS may be shown unchanged with BBC News credit and link; no plucking metadata (Report 07)."
+  },
+  {
+   "id": "bbc-sport",
+   "publisher": "BBC Sport",
+   "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+   "genres": [
+    "sports"
+   ],
+   "access": "rss",
+   "type": "broadcaster",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Same as BBC News (Report 07)."
+  },
+  {
+   "id": "aljazeera",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/xml/rss/all.xml",
+   "genres": [
+    "world"
+   ],
+   "access": "rss",
+   "type": "broadcaster",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Terms page read 27 Nov 2026 (aljazeera.com/terms-and-conditions): excerpts found cover user submissions and AI outputs only, nothing found on feed reuse. Unclear."
+  },
+  {
+   "id": "guardian-world",
+   "publisher": "The Guardian",
+   "url": "https://www.theguardian.com/world/rss",
+   "genres": [
+    "world"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; automated scrapers need written approval; author attribution must be kept (read 27 Nov 2026, theguardian.com/help/terms-of-service)"
+  },
+  {
+   "id": "guardian-env",
+   "publisher": "The Guardian",
+   "url": "https://www.theguardian.com/environment/rss",
+   "genres": [
+    "environment"
+   ],
+   "access": "rss",
+   "type": "newspaper",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only; automated scrapers need written approval; author attribution must be kept (read 27 Nov 2026, theguardian.com/help/terms-of-service)"
+  },
+  {
+   "id": "ars",
+   "publisher": "Ars Technica",
+   "url": "https://feeds.arstechnica.com/arstechnica/index",
+   "genres": [
+    "tech",
+    "science"
+   ],
+   "access": "rss",
+   "type": "specialist",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Conde Nast user agreement: personal use only; crawl/scrape clause applies (arstechnica.com user-agreement, read 28 Nov 2026)."
+  },
+  {
+   "id": "mittr",
+   "publisher": "MIT Technology Review",
+   "url": "https://www.technologyreview.com/feed/",
+   "genres": [
+    "tech"
+   ],
+   "access": "rss",
+   "type": "specialist",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Terms read 27 Nov 2026 (technologyreview.com/terms-of-service); they name RSS feeds as part of Services, no specific reuse licence found. Treat as personal use."
+  },
+  {
+   "id": "nature",
+   "publisher": "Nature",
+   "url": "https://www.nature.com/nature.rss",
+   "genres": [
+    "science"
+   ],
+   "access": "rss",
+   "type": "journal",
+   "reliability_note": "research journal, news and papers mixed; preliminary results possible",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Private non-commercial use only; no syndicating or commercialising (nature.com/info/terms-and-conditions, read 27 Nov 2026)."
+  },
+  {
+   "id": "science",
+   "publisher": "Science (AAAS)",
+   "url": "https://www.science.org/rss/news_current.xml",
+   "genres": [
+    "science"
+   ],
+   "access": "rss",
+   "type": "journal",
+   "reliability_note": "DISABLED: RDF feed with no item dates. Needs different parser. Date format fixed in parser.",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Personal non-commercial use only (read 27 Nov 2026, science.org terms)"
+  },
+  {
+   "id": "nasa",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/feed/",
+   "genres": [
+    "science"
+   ],
+   "access": "rss",
+   "type": "primary",
+   "reliability_note": "agency, primary for its own announcements",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Media guidance read 27 Nov 2026 (nasa.gov brand center): do not attribute AI-generated output to NASA. US government works are generally not copyrighted, not legal advice."
+  },
+  {
+   "id": "pib",
+   "publisher": "PIB (Government of India)",
+   "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+   "genres": [
+    "india",
+    "politics",
+    "infra"
+   ],
+   "access": "rss",
+   "type": "primary",
+   "reliability_note": "Official government releases. Feed is HINDI and has no dates, so items are treated as first seen at fetch time (date_estimated). Old items may reappear until a seen-store exists.",
+   "terms_checked": true,
+   "enabled": true,
+   "undated_ok": true,
+   "terms_note": "OPEN: pib.gov.in Copyright Policy says material may be reproduced free of charge without prior approval, excluding third-party material (read via search result 27 Nov 2026, pib.gov.in/content/132_2_Copyright-Policy.aspx)."
+  },
+  {
+   "id": "rbi",
+   "publisher": "Reserve Bank of India",
+   "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+   "genres": [
+    "business"
+   ],
+   "access": "rss",
+   "type": "primary",
+   "reliability_note": "official press releases",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Disclaimer page read 27 Nov 2026: accuracy disclaimer only, no reuse clause found. Public regulator content, attribute."
+  },
+  {
+   "id": "who",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/rss-feeds/news-english.xml",
+   "genres": [
+    "health"
+   ],
+   "access": "rss",
+   "type": "primary",
+   "reliability_note": "DISABLED: Newest item 10 Oct 2026. Stale or low volume.",
+   "terms_checked": true,
+   "enabled": false,
+   "terms_note": "Acknowledge WHO and cite URL; reproduction or translation of substantial portions or non-educational/non-commercial use needs permission (who.int/about/policies/terms-of-use, search excerpt 27 Nov 2026). Short facts with credit are lowest risk."
+  },
+  {
+   "id": "altnews",
+   "publisher": "Alt News",
+   "url": "https://www.altnews.in/feed/",
+   "genres": [
+    "factcheck"
+   ],
+   "access": "rss",
+   "type": "factcheck",
+   "reliability_note": "",
+   "terms_checked": false,
+   "enabled": true,
+   "terms_note": "Only donation terms found (altnews.in/terms-and-conditions). No content terms. UNREAD."
+  },
+  {
+   "id": "boom",
+   "publisher": "BOOM",
+   "url": "https://www.boomlive.in/feed",
+   "genres": [
+    "factcheck"
+   ],
+   "access": "rss",
+   "type": "factcheck",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Terms page fetched 27 Nov 2026; only subscription and user-content parts reviewed, no feed-reuse clause found. Unclear."
+  },
+  {
+   "id": "factly",
+   "publisher": "Factly",
+   "url": "https://factly.in/feed/",
+   "genres": [
+    "factcheck"
+   ],
+   "access": "rss",
+   "type": "factcheck",
+   "reliability_note": "",
+   "terms_checked": false,
+   "enabled": true,
+   "terms_note": "Only privacy policy and FAQ found. Says its stories use public sources and RTI. No reuse terms. UNREAD."
+  },
+  {
+   "id": "cricinfo",
+   "publisher": "ESPNcricinfo",
+   "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
+   "genres": [
+    "sports"
+   ],
+   "access": "rss",
+   "type": "specialist",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "JioStar terms bar copy, translate, derivative works and automated access without written consent (espncricinfo.com/terms-of-use, read 27 Nov 2026)."
+  },
+  {
+   "id": "dte",
+   "publisher": "Down To Earth",
+   "url": "https://www.downtoearth.org.in/rss",
+   "genres": [
+    "environment",
+    "health"
+   ],
+   "access": "rss",
+   "type": "specialist",
+   "reliability_note": "DISABLED: 404 on 27 Nov. URL needs replacing.",
+   "terms_checked": true,
+   "enabled": false,
+   "terms_note": "Personal non-commercial use; no new works or distribution without written permission (downtoearth.org.in/terms-and-conditions, read 28 Nov 2026). Feed URL dead."
+  },
+  {
+   "id": "carbonbrief",
+   "publisher": "Carbon Brief",
+   "url": "https://www.carbonbrief.org/feed",
+   "genres": [
+    "environment"
+   ],
+   "access": "rss",
+   "type": "specialist",
+   "reliability_note": "",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "Terms page not found; its data pages say free to use under Carbon Brief CC licence (carbonbrief.org analysis page, search excerpt 28 Nov 2026). Article-text licence not confirmed."
+  }
+ ]
+}

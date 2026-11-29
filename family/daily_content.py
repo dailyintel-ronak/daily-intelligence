@@ -1,0 +1,58 @@
+"""Collect -> pick stories -> read articles -> write EN/HI/GU with the AI writer -> content_DATE.json.
+usage: daily_content.py OUT.json [--max 7]   (env DI_AI + provider key). Only public news text is sent to the AI."""
+import sys, os, re, json, html, time, datetime as dt, urllib.request, argparse, types
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'collector'))
+import collect, ai_writer
+PICK = [('india', ['india', 'politics', 'mumbai'], 2), ('world', ['world'], 2), ('business', ['business'], 1),
+        ('tech', ['tech', 'science'], 1), ('health', ['health'], 1), ('sports', ['sports'], 1)]
+UA = {'User-Agent': 'Mozilla/5.0 (family-news-reader; personal non-commercial)'}
+def article_text(url):
+    try:
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read().decode('utf-8', 'ignore')
+    except Exception: return ''
+    raw = re.sub(r'(?is)<(script|style|nav|footer|header|aside)[^>]*>.*?</\1>', ' ', raw)
+    ps = [html.unescape(re.sub(r'<[^>]+>', '', p)).strip() for p in re.findall(r'(?is)<p[^>]*>(.*?)</p>', raw)]
+    return '\n'.join(p for p in ps if len(p) > 60)[:6000]
+def choose(stories, cap):
+    chosen, used = [], set()
+    for gid, tags, n in PICK:
+        pool = [s for s in stories if set(s.get('genres', [])) & set(tags) and not set(s.get('genres', [])) & {'entertainment'} and s['id'] not in used]
+        pool.sort(key=lambda s: (-len({i['publisher'] for i in s['items']}), s['first_published']))
+        for s in pool[:n * 3]:
+            if len([c for c in chosen if c[0] == gid]) >= n: break
+            txt = ''
+            for it in s['items'][:3]:
+                txt = article_text(it['url'])
+                if len(txt) > 700: src = it; break
+            if len(txt) <= 700: continue
+            chosen.append((gid, s, src, txt)); used.add(s['id'])
+    return chosen[:cap]
+def write_story(gid, s, src, txt):
+    base = ("Source: %s, %s\nHeadline: %s\n\n%s" % (src['publisher'], src['url'], src['title'], txt))
+    out = {}
+    for lang, name in (('en', 'English'), ('hi', 'Hindi'), ('gu', 'Gujarati')):
+        task = ("Write ONE spoken paragraph of 55 to 65 words for a family news audio briefing. Begin by naming the topic naturally, "
+                "mention the source (%s) for the key claim, give the main facts and one line of context from the text only. "
+                "Plain text, no bullet points, no headings, no markdown, no emojis. Numbers written the way they are spoken." % src['publisher'])
+        out[lang] = [ai_writer.write(task, base, name).replace('*', '').strip()]
+        time.sleep(4)
+    return out
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--max', type=int, default=7); a = ap.parse_args()
+    summ, health, stories = collect.run(types.SimpleNamespace(now=None, hours=24, only=None, fixtures=None, out='/tmp/di_collect'))
+    ist = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+    picked = choose(stories, a.max); res = []
+    for gid, s, src, txt in picked:
+        w = write_story(gid, s, src, txt)
+        res.append({'genre': gid, 'id': s['id'], 'headline': src['title'], 'source': src['publisher'], 'url': src['url'], **w})
+        print('story', gid, src['publisher'], flush=True)
+    n = len(res); date = ist.date().isoformat()
+    spoken = {'en': 'Good morning! This is your Daily Intelligence for %s. %d stories, in about five minutes.' % (ist.strftime('%A, the %d of %B'), n),
+              'hi': 'नमस्ते! ये है आपका डेली इंटेलिजेंस, %s। %d ख़बरें, बस पाँच मिनट में।' % (date, n),
+              'gu': 'નમસ્તે! આ છે તમારું ડેલી ઇન્ટેલિજન્સ, %s. %d સમાચાર, લગભગ પાંચ મિનિટમાં.' % (date, n)}
+    bye = {'en': "And that's your briefing. These stories were written by an AI from named news sources. Thanks for listening.",
+           'hi': 'और ये था आपका ब्रीफ़िंग। ये ख़बरें एक एआई ने नामित समाचार स्रोतों से लिखी हैं। सुनने के लिए शुक्रिया।',
+           'gu': 'અને આ હતું તમારું બ્રીફિંગ. આ સમાચાર એક એઆઈએ નામાંકિત સમાચાર સ્રોતોમાંથી લખ્યા છે. સાંભળવા બદલ આભાર.'}
+    json.dump({'date': date, 'label': ist.strftime('%A, %d %B %Y'), 'intro': {l: [spoken[l]] for l in spoken}, 'outro': {l: [bye[l]] for l in bye}, 'stories': res}, open(a.out, 'w'), ensure_ascii=False, indent=1)
+    print('wrote', a.out, n, 'stories')
+main()
