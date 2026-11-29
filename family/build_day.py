@@ -12,11 +12,20 @@ VOICES={'m':{'en':'en-IN-PrabhatNeural','hi':'hi-IN-MadhurNeural','gu':'gu-IN-Ni
 GENRES={'india':'India and politics','world':'World','business':'Business and markets','tech':'Science and tech','health':'Health','sports':'Sports','bollywood':'Bollywood','social':'Social media','beauty':'Beauty'}
 CACHE=os.environ.get('DI_TTS_CACHE','/tmp/di/ttscache'); ITER=600000; GAP=0.4; STORY_GAP=0.9
 def sents(t): return [x.strip() for x in re.split(r'(?<=[.!?।])\s+',t.strip()) if x.strip()]
-async def tts(text,voice,path):
-    for i in range(5):
+async def tts1(text,voice,path):
+    for i in range(4):
         try: await edge_tts.Communicate(text,voice).save(path); return
-        except Exception as e: err=e; await asyncio.sleep(2+i*2)
+        except Exception as e: err=e; await asyncio.sleep(2+i*3)
     raise RuntimeError(f'tts failed {voice}: {err}')
+async def tts(text,voice,path):
+    text=re.sub(r'[^\w\s.,!?;:\'"()%\-\u0964\u0900-\u097f\u0a80-\u0aff]',' ',text); text=re.sub(r'\s+',' ',text).strip()
+    try: return await tts1(text,voice,path)
+    except Exception as e:
+        print('TTS whole paragraph failed',voice,len(text),repr(text[:60]),'; trying sentence by sentence',flush=True)
+        with open(path,'wb') as out:
+            for s in sents(text):
+                await tts1(s,voice,path+'.s'); out.write(open(path+'.s','rb').read())
+        os.remove(path+'.s')
 def audio(paras,voice,out,tmp):
     """one mp3 per paragraph, trimmed silence, joined with small gaps"""
     files=[]
