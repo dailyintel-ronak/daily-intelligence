@@ -14,6 +14,7 @@ jobs:
         with: {ref: gh-pages, path: site, fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install edge-tts cryptography
       - name: write stories
         run: python family/daily_content.py content.json --max 7
