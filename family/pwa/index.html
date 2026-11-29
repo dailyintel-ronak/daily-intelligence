@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3b3355"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>Daily Intelligence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Devanagari','Noto Sans Gujarati',sans-serif;background:#f4efe6;color:#2b2a33;font-size:20px;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:18px}h1{color:#3b3355;font-size:28px;margin:6px 0}
+button{font:inherit;font-size:22px;padding:18px;margin:6px 0;width:100%;border:0;border-radius:16px;background:#3b3355;color:#fff}
+button.alt{background:#e3dcf0;color:#3b3355}button.on{background:#6c5aa6;color:#fff}.row{display:flex;gap:8px}.row button{width:auto;flex:1}
+input{font:inherit;width:100%;padding:16px;border-radius:12px;border:2px solid #cbbfe0;margin:8px 0}
+.card{background:#fff;border-radius:14px;padding:6px 16px;margin:10px 0;border-left:5px solid #8c7bb5}audio{width:100%;margin:10px 0}
+.note{color:#7a6f92;font-size:16px}.sz{width:auto;padding:8px 16px;font-size:18px}[hidden]{display:none!important}
+.g label{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:22px}.g input{width:28px;height:28px;margin:0}
+</style></head><body><main>
+<h1>Daily Intelligence</h1><div id="msg" class="note"></div>
+<section id="setup" hidden><p>First time setup (done once):</p><input id="pp" type="password" placeholder="Family key" autocomplete="off"><button class="alt" id="sh" type="button">Show</button><button id="go">Save and start</button></section>
+<section id="pick" hidden><h2>Choose what you want</h2><div class="g" id="gl"></div><button id="pk">Done</button></section>
+<section id="home" hidden>
+<div class="row"><button id="vm" class="on">Male voice</button><button id="vf" class="alt">Female voice</button></div>
+<div class="row"><button data-l="en" class="on">English</button><button data-l="hi" class="alt">हिन्दी</button><button data-l="gu" class="alt">ગુજરાતી</button></div>
+<h2 id="ht"></h2><div id="tabs"></div><audio id="au" controls></audio><div id="ns" class="note"></div>
+<div class="row"><button class="alt sz" id="sm">A-</button><button class="alt sz" id="sp">A+</button></div><div id="tx"></div>
+<button class="alt" id="ch">Change my sections</button></section></main>
+<script>
+const $=id=>document.getElementById(id),ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+let K,IDX,DAY,L='en',V='m',G=[],FS=20,url;
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+async function key(pw){const c=await (await fetch('config.json',{cache:'no-store'})).json();const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFKC')),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(c.salt),iterations:c.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function dec(p){const r=await fetch(p);if(!r.ok)throw new Error(p);const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12))}
+async function start(pw){try{K=await key(pw);const i=await fetch('index.enc',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(a=>{const b=new Uint8Array(a);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12))});IDX=JSON.parse(new TextDecoder().decode(i));localStorage.setItem('k',pw);return true}catch(e){return false}}
+function show(id){['setup','pick','home'].forEach(s=>$(s).hidden=s!==id)}
+async function boot(){const pw=localStorage.getItem('k');if(!pw){show('setup');return}
+ if(!await start(pw)){$('msg').textContent=navigator.onLine?'The key did not work. Ask Ronak.':'Open once with internet.';show('setup');return}
+ G=JSON.parse(localStorage.getItem('g')||'null');if(!G){picker();return}home()}
+function picker(){show('pick');$('gl').innerHTML=IDX.genres.map(g=>`<label><input type="checkbox" value="${g.id}" ${(G||[]).includes(g.id)||!G?'checked':''}>${g.name}</label>`).join('')}
+async function home(){show('home');$('msg').textContent='';DAY=IDX.days[0];$('ht').textContent=DAY.label;render()}
+async function render(){const tabs=['all',...G.filter(g=>DAY.genres.includes(g))];if(!tabs.includes(T))T='all';
+ $('tabs').innerHTML=tabs.map(t=>`<button class="${t===T?'on':'alt'}" data-t="${t}">${t==='all'?'Full briefing':IDX.genres.find(g=>g.id===t).name}</button>`).join('');
+ const it=DAY.items[T+'_'+L];if(!it){$('tx').innerHTML='';return}
+ const txt=it.paras||JSON.parse(new TextDecoder().decode(await dec(it.text)));$('tx').innerHTML=txt.map(p=>`<div class="card" style="font-size:${FS}px"><p>${p.replace(/</g,'&lt;')}</p></div>`).join('');
+ const a=it['audio_'+V];$('au').removeAttribute('src');$('ns').textContent='';if(a){const b=await dec(a);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));$('au').src=url}else $('ns').textContent='Audio for this section is not ready yet.'}
+let T='all';
+document.addEventListener('click',e=>{const t=e.target;if(t.dataset.l){L=t.dataset.l;document.querySelectorAll('[data-l]').forEach(b=>b.className=b===t?'on':'alt');render()}
+ if(t.dataset.t){T=t.dataset.t;render()}});
+$('vm').onclick=()=>{V='m';$('vm').className='on';$('vf').className='alt';render()};$('vf').onclick=()=>{V='f';$('vf').className='on';$('vm').className='alt';render()};
+$('sm').onclick=()=>{FS=Math.max(16,FS-2);render()};$('sp').onclick=()=>{FS=Math.min(34,FS+2);render()};
+$('sh').onclick=()=>{const p=$('pp');const h=p.type==='password';p.type=h?'text':'password';$('sh').textContent=h?'Hide':'Show'};
+$('go').onclick=async()=>{const v=$('pp').value;if(await start(v)){$('msg').textContent='';boot()}else $('msg').textContent='That key did not work.'};
+$('pk').onclick=()=>{G=[...document.querySelectorAll('#gl input:checked')].map(i=>i.value);localStorage.setItem('g',JSON.stringify(G));home()};
+$('ch').onclick=picker;boot();
+</script></body></html>

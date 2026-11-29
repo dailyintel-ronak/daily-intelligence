@@ -1,0 +1,73 @@
+"""Build one day: content/DATE.json -> encrypted static site in site/ (keeps the last 7 days).
+content JSON: {"date","label","stories":[{"genre","id","en":[paras],"hi":[...],"gu":[...]}], "intro":{en,hi,gu}, "outro":{...}}
+Full briefing = intro + all stories + outro; each genre = its stories only. Voices: Edge neural, male + female, same text.
+usage: build_day.py CONTENT.json OUTDIR [--quick]   env FAMILY_KEY (passphrase), or FAMILY_KEY_FILE"""
+import hashlib, sys, os, json, base64, asyncio, shutil, subprocess, tempfile, re
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+import edge_tts
+VOICES={'m':{'en':'en-IN-PrabhatNeural','hi':'hi-IN-MadhurNeural','gu':'gu-IN-NiranjanNeural'},
+        'f':{'en':'en-IN-NeerjaNeural','hi':'hi-IN-SwaraNeural','gu':'gu-IN-DhwaniNeural'}}
+GENRES={'india':'India and politics','world':'World','business':'Business and markets','tech':'Science and tech','health':'Health','sports':'Sports','bollywood':'Bollywood','social':'Social media','beauty':'Beauty'}
+CACHE=os.environ.get('DI_TTS_CACHE','/tmp/di/ttscache'); ITER=600000; GAP=0.4; STORY_GAP=0.9
+def sents(t): return [x.strip() for x in re.split(r'(?<=[.!?।])\s+',t.strip()) if x.strip()]
+async def tts(text,voice,path):
+    for i in range(5):
+        try: await edge_tts.Communicate(text,voice).save(path); return
+        except Exception as e: err=e; await asyncio.sleep(2+i*2)
+    raise RuntimeError(f'tts failed {voice}: {err}')
+def audio(paras,voice,out,tmp):
+    """one mp3 per paragraph, trimmed silence, joined with small gaps"""
+    files=[]
+    for i,p in enumerate(paras):
+        os.makedirs(CACHE,exist_ok=True); f=f'{CACHE}/'+hashlib.md5((voice+p).encode()).hexdigest()+'.mp3'
+        if not os.path.exists(f): asyncio.run(tts(p,voice,f+'.part')); os.rename(f+'.part',f)
+        files.append(f)
+    lst=f'{tmp}/l.txt'; sil=f'{tmp}/sil.mp3'
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-f','lavfi','-i','anullsrc=r=24000:cl=mono','-t',str(STORY_GAP),'-q:a','9',sil],check=True)
+    with open(lst,'w') as h:
+        for i,f in enumerate(files):
+            t=f'{tmp}/'+os.path.basename(f)+'.t.mp3'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,aresample=24000,pan=mono|c0=c0','-q:a','5',t],check=True)
+            h.write(f"file '{t}'\nfile '{sil}'\n")
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',lst,'-c:a','libmp3lame','-q:a','5',out],check=True)
+def main():
+    content,out=sys.argv[1],sys.argv[2]; quick='--quick' in sys.argv
+    C=json.load(open(content)); date=C['date']
+    pw=os.environ.get('FAMILY_KEY') or open(os.environ['FAMILY_KEY_FILE']).read().strip()
+    cfg=f'{out}/config.json'
+    if os.path.exists(cfg): salt=base64.b64decode(json.load(open(cfg))['salt'])
+    else: salt=os.urandom(16)
+    key=PBKDF2HMAC(hashes.SHA256(),32,salt,ITER).derive(pw.encode())
+    enc=lambda d:(lambda iv:iv+AESGCM(key).encrypt(iv,d,None))(os.urandom(12))
+    os.makedirs(out,exist_ok=True)
+    for f in os.listdir(os.path.dirname(__file__)+'/pwa'): shutil.copy(os.path.dirname(__file__)+'/pwa/'+f,out)
+    json.dump({'salt':base64.b64encode(salt).decode(),'iter':ITER},open(cfg,'w'))
+    stories=C['stories'][:2] if quick else C['stories']
+    genres=sorted({s['genre'] for s in stories}); items={}
+    def put(name,data):
+        p=f'd-{date}_{name}.enc'; open(f'{out}/{p}','wb').write(enc(data)); return p
+    with tempfile.TemporaryDirectory() as tmp:
+        for l in ('en','hi','gu'):
+            full=C['intro'][l]+[p for s in stories for p in s[l]]+C['outro'][l]
+            items[f'all_{l}']={'paras':full}
+            sets=[('all',full)]+[(g,[p for s in stories if s['genre']==g for p in s[l]]) for g in genres]
+            for g,paras in sets:
+                if g!='all': items[f'{g}_{l}']={'paras':paras}
+                for v in 'mf':
+                    o=f'{tmp}/{g}_{l}_{v}.mp3'; audio(paras,VOICES[v][l],o,tmp)
+                    items[f'{g}_{l}'][f'audio_{v}']=put(f'{g}_{l}_{v}',open(o,'rb').read())
+                    print('audio',g,l,v,flush=True)
+    idxp=f'{out}/index.enc'; days=[]
+    if os.path.exists(idxp):
+        b=open(idxp,'rb').read()
+        try: days=[d for d in json.loads(AESGCM(key).decrypt(b[:12],b[12:],None))['days'] if d['date']!=date]
+        except Exception: days=[]
+    days=sorted(days+[{'date':date,'label':C['label'],'genres':genres,'items':items}],key=lambda d:d['date'],reverse=True)[:7]
+    keep={d['date'] for d in days}
+    for f in os.listdir(out):
+        if f.startswith('d-') and f[2:12] not in keep: os.remove(f'{out}/{f}')
+    ag=sorted({g for d in days for g in d['genres']})
+    open(idxp,'wb').write(enc(json.dumps({'genres':[{'id':g,'name':GENRES.get(g,g)} for g in ag],'days':days}).encode()))
+    print('done',date,len(days),'days')
+main()
