@@ -4,7 +4,9 @@ import sys, os, re, json, html, time, datetime as dt, urllib.request, argparse, 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'collector'))
 import collect, ai_writer
 PICK = [('india', ['india', 'politics', 'mumbai'], 2), ('world', ['world'], 2), ('business', ['business'], 1),
-        ('tech', ['tech', 'science'], 1), ('health', ['health'], 1), ('sports', ['sports'], 1)]
+        ('tech', ['tech', 'science'], 1), ('health', ['health'], 1), ('sports', ['sports'], 1),
+        ('mumbai', ['mumbai'], 1), ('environment', ['environment'], 1), ('education', ['education'], 1)]
+EXTRA = {'mumbai', 'environment', 'education'}   # own tab only, not in the full briefing
 UA = {'User-Agent': 'Mozilla/5.0 (family-news-reader; personal non-commercial)'}
 def article_text(url):
     try:
@@ -26,7 +28,8 @@ def choose(stories, cap):
                 if len(txt) > 700: src = it; break
             if len(txt) <= 700: continue
             chosen.append((gid, s, src, txt)); used.add(s['id'])
-    return chosen[:cap]
+    core = [c for c in chosen if c[0] not in EXTRA][:cap]
+    return core + [c for c in chosen if c[0] in EXTRA]
 def write_story(gid, s, src, txt):
     base = ("Source: %s, %s\nHeadline: %s\n\n%s" % (src['publisher'], src['url'], src['title'], txt))
     task = ("Write ONE spoken paragraph of 55 to 65 words for a family news audio briefing, in each of three languages: English, Hindi (Devanagari), Gujarati (Gujarati script). "
@@ -50,7 +53,7 @@ def main():
         try: w = write_story(gid, s, src, txt)
         except Exception as e:
             print('skip', gid, e, flush=True); continue
-        res.append({'genre': gid, 'id': s['id'], 'headline': src['title'], 'source': src['publisher'], 'url': src['url'], **w})
+        res.append({'genre': gid, 'id': s['id'], 'headline': src['title'], 'source': src['publisher'], 'url': src['url'], 'extra': gid in EXTRA, **w})
         print('story', gid, src['publisher'], flush=True)
     n = len(res); date = ist.date().isoformat()
     spoken = {'en': 'Good morning! This is your Daily Intelligence for %s. %d stories, in about five minutes.' % (ist.strftime('%A, the %d of %B'), n),

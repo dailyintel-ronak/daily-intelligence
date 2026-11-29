@@ -1,14 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#3b3355"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>Daily Intelligence</title>
+<meta name="theme-color" content="#1c1836"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>Daily Intelligence</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Devanagari','Noto Sans Gujarati',sans-serif;background:#f4efe6;color:#2b2a33;font-size:20px;line-height:1.55}
-main{max-width:640px;margin:0 auto;padding:18px}h1{color:#3b3355;font-size:28px;margin:6px 0}
-button{font:inherit;font-size:22px;padding:18px;margin:6px 0;width:100%;border:0;border-radius:16px;background:#3b3355;color:#fff}
-button.alt{background:#e3dcf0;color:#3b3355}button.on{background:#6c5aa6;color:#fff}.row{display:flex;gap:8px}.row button{width:auto;flex:1}
-input{font:inherit;width:100%;padding:16px;border-radius:12px;border:2px solid #cbbfe0;margin:8px 0}
-.card{background:#fff;border-radius:14px;padding:6px 16px;margin:10px 0;border-left:5px solid #8c7bb5}audio{width:100%;margin:10px 0}
-.note{color:#7a6f92;font-size:16px}.sz{width:auto;padding:8px 16px;font-size:18px}[hidden]{display:none!important}
-.g label{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:22px}.g input{width:28px;height:28px;margin:0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,'Noto Sans Devanagari','Noto Sans Gujarati',sans-serif;background:linear-gradient(160deg,#1c1836,#2d2457 55%,#3b2f6e) fixed;color:#f2eefc;font-size:20px;line-height:1.6;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 60px}h1{font-size:30px;margin:8px 0 2px;letter-spacing:.3px;background:linear-gradient(90deg,#fff,#c9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}h2{font-size:21px;color:#d6c9ff;margin:14px 0 8px;font-weight:600}
+button{font:inherit;font-size:19px;padding:15px;margin:5px 0;width:100%;border:0;border-radius:999px;background:linear-gradient(135deg,#7c5cff,#9a6bff);color:#fff;font-weight:600;box-shadow:0 4px 14px #0004}
+button.alt{background:#ffffff1c;color:#e4dcff;box-shadow:none;border:1px solid #ffffff22}button.on{background:linear-gradient(135deg,#7c5cff,#b06bff);color:#fff;border:0}
+.row{display:flex;gap:8px}.row button{width:auto;flex:1}#tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}#tabs button{width:auto;white-space:nowrap;font-size:17px;padding:10px 18px;flex:none}
+input{font:inherit;width:100%;padding:16px;border-radius:16px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;margin:8px 0}
+.card{background:#ffffff12;backdrop-filter:blur(6px);border:1px solid #ffffff1a;border-radius:20px;padding:6px 18px;margin:12px 0;box-shadow:0 6px 20px #0003}
+.player{position:sticky;top:8px;z-index:5;background:#1c1836ee;border:1px solid #ffffff2a;border-radius:24px;padding:12px;margin:10px 0;backdrop-filter:blur(10px)}audio{width:100%;height:44px;margin:0 0 6px;filter:invert(.9) hue-rotate(200deg)}
+.pc{display:flex;gap:8px}.pc button{margin:0;flex:1;font-size:18px;padding:12px 4px}
+.note{color:#b8abdc;font-size:16px}.sz{width:auto;padding:8px 18px;font-size:18px}[hidden]{display:none!important}
+.g label{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:8px 0;font-size:21px;background:#ffffff12;border-radius:18px}.g input{width:26px;height:26px;margin:0;accent-color:#9a6bff}
 </style></head><body><main>
 <h1>Daily Intelligence</h1><div id="msg" class="note"></div>
 <section id="setup" hidden><p>First time setup (done once):</p><input id="pp" type="password" placeholder="Family key" autocomplete="off"><button class="alt" id="sh" type="button">Show</button><button id="go">Save and start</button></section>
@@ -16,7 +19,7 @@ input{font:inherit;width:100%;padding:16px;border-radius:12px;border:2px solid #
 <section id="home" hidden>
 <div class="row"><button id="vm" class="on">Male voice</button><button id="vf" class="alt">Female voice</button></div>
 <div class="row"><button data-l="en" class="on">English</button><button data-l="hi" class="alt">हिन्दी</button><button data-l="gu" class="alt">ગુજરાતી</button></div>
-<h2 id="ht"></h2><div id="tabs"></div><audio id="au" controls></audio><div id="ns" class="note"></div>
+<h2 id="ht"></h2><div id="tabs"></div><div class="player"><audio id="au" controls></audio><div class="pc"><button class="alt" id="b10">&#8630; 10s</button><button class="alt" id="sp1">1x</button><button class="alt" id="f10">10s &#8631;</button></div></div><div id="ns" class="note"></div>
 <div class="row"><button class="alt sz" id="sm">A-</button><button class="alt sz" id="sp">A+</button></div><div id="tx"></div>
 <button class="alt" id="ch">Change my sections</button></section></main>
 <script>
@@ -45,5 +48,10 @@ $('sm').onclick=()=>{FS=Math.max(16,FS-2);render()};$('sp').onclick=()=>{FS=Math
 $('sh').onclick=()=>{const p=$('pp');const h=p.type==='password';p.type=h?'text':'password';$('sh').textContent=h?'Hide':'Show'};
 $('go').onclick=async()=>{const v=$('pp').value;if(await start(v)){$('msg').textContent='';boot()}else $('msg').textContent='That key did not work.'};
 $('pk').onclick=()=>{G=[...document.querySelectorAll('#gl input:checked')].map(i=>i.value);localStorage.setItem('g',JSON.stringify(G));home()};
+const SPD=[0.75,1,1.25,1.5,1.75,2];let SI=parseInt(localStorage.getItem('spd')||'1');
+function setSpd(){const r=SPD[SI];$('au').playbackRate=r;$('au').defaultPlaybackRate=r;$('sp1').textContent=r+'x'}
+$('au').addEventListener('loadedmetadata',setSpd);$('au').addEventListener('play',setSpd);
+$('b10').onclick=()=>{$('au').currentTime=Math.max(0,$('au').currentTime-10)};$('f10').onclick=()=>{$('au').currentTime=Math.min($('au').duration||1e9,$('au').currentTime+10)};
+$('sp1').onclick=()=>{SI=(SI+1)%SPD.length;localStorage.setItem('spd',SI);setSpd()};setSpd();
 $('ch').onclick=picker;boot();
 </script></body></html>
