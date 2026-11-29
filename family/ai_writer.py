@@ -25,5 +25,5 @@ def write(task, source_text, lang='English', tries=3):
     prompt = f"{RULES}\nWrite in {lang}.\nTask: {task}\n\nSOURCE TEXT:\n{source_text}"
     for i in range(tries):
         try: return PROVIDERS[name](prompt).strip()
-        except Exception as e: err = e; time.sleep(5 * (i + 1))
+        except Exception as e: err = e; time.sleep(20 * (i + 1) if '429' in str(e) else 5 * (i + 1))
     raise RuntimeError(f'{name} failed: {err}')

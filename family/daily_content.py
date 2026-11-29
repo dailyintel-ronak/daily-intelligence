@@ -29,13 +29,17 @@ def choose(stories, cap):
     return chosen[:cap]
 def write_story(gid, s, src, txt):
     base = ("Source: %s, %s\nHeadline: %s\n\n%s" % (src['publisher'], src['url'], src['title'], txt))
+    task = ("Write ONE spoken paragraph of 55 to 65 words for a family news audio briefing, in each of three languages: English, Hindi (Devanagari), Gujarati (Gujarati script). "
+            "Begin by naming the topic naturally, mention the source (%s) for the key claim, give the main facts and one line of context from the text only. "
+            "Plain text, no bullet points, no markdown, no emojis. Numbers written the way they are spoken. "
+            "Output exactly three lines, each starting with its tag and nothing else before it: EN: ... then HI: ... then GU: ..." % src['publisher'])
+    raw = ai_writer.write(task, base, 'English, Hindi and Gujarati', tries=6).replace('*', '')
     out = {}
-    for lang, name in (('en', 'English'), ('hi', 'Hindi'), ('gu', 'Gujarati')):
-        task = ("Write ONE spoken paragraph of 55 to 65 words for a family news audio briefing. Begin by naming the topic naturally, "
-                "mention the source (%s) for the key claim, give the main facts and one line of context from the text only. "
-                "Plain text, no bullet points, no headings, no markdown, no emojis. Numbers written the way they are spoken." % src['publisher'])
-        out[lang] = [ai_writer.write(task, base, name).replace('*', '').strip()]
-        time.sleep(4)
+    for lang in ('en', 'hi', 'gu'):
+        m = re.search(r'(?m)^\s*%s:\s*(.+)$' % lang.upper(), raw)
+        if not m or len(m.group(1).split()) < 20: raise RuntimeError('bad format ' + lang)
+        out[lang] = [m.group(1).strip()]
+    time.sleep(8)
     return out
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--max', type=int, default=7); a = ap.parse_args()
@@ -43,7 +47,9 @@ def main():
     ist = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
     picked = choose(stories, a.max); res = []
     for gid, s, src, txt in picked:
-        w = write_story(gid, s, src, txt)
+        try: w = write_story(gid, s, src, txt)
+        except Exception as e:
+            print('skip', gid, e, flush=True); continue
         res.append({'genre': gid, 'id': s['id'], 'headline': src['title'], 'source': src['publisher'], 'url': src['url'], **w})
         print('story', gid, src['publisher'], flush=True)
     n = len(res); date = ist.date().isoformat()
