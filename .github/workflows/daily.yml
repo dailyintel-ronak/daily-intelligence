@@ -1,6 +1,6 @@
 name: daily-intelligence
 on:
-  schedule: [{cron: '0 23 * * *'}]   # about 04:30 IST
+  schedule: [{cron: '43 22 * * *'}]   # about 04:13 IST, off the busy top of the hour
   workflow_dispatch: {}
 permissions: {contents: write}
 concurrency: {group: daily, cancel-in-progress: false}
