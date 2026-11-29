@@ -42,11 +42,18 @@ def write_story(gid, s, src, txt):
             "Begin by naming the topic naturally, mention the source (%s) for the key claim (if it is a government release, say clearly that this is what the government says, not independently confirmed), give the main facts and one line of context from the text only. "
             "Plain text, no bullet points, no markdown, no emojis. Numbers written the way they are spoken. "
             "Output exactly three lines, each starting with its tag and nothing else before it: EN: ... then HI: ... then GU: ..." % src['publisher'])
-    raw = ai_writer.write(task, base, 'English, Hindi and Gujarati', tries=6).replace('*', '')
+    for attempt in range(2):
+      try: return _parse(ai_writer.write(task, base, 'English, Hindi and Gujarati', tries=6).replace('*', ''))
+      except RuntimeError as e:
+        if attempt: raise
+        print('retry story:', e, flush=True)
+def _parse(raw):
     out = {}
     for lang in ('en', 'hi', 'gu'):
         m = re.search(r'(?m)^\s*%s:\s*(.+)$' % lang.upper(), raw)
         if not m or len(m.group(1).split()) < 20: raise RuntimeError('bad format ' + lang)
+        t = m.group(1); rng = {'en': 'A-Za-z', 'hi': '\u0900-\u097f', 'gu': '\u0a80-\u0aff'}[lang]
+        if len(re.findall('[%s]' % rng, t)) < 0.6 * len(re.findall(r'[^\W\d_]', t)): raise RuntimeError('wrong script for ' + lang)
         out[lang] = [m.group(1).strip()]
     time.sleep(8)
     return out
