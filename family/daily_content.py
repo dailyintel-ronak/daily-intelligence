@@ -19,7 +19,13 @@ def choose(stories, cap):
     chosen, used = [], set()
     for gid, tags, n in PICK:
         pool = [s for s in stories if set(s.get('genres', [])) & set(tags) and not set(s.get('genres', [])) & {'entertainment'} and s['id'] not in used]
+        isp = lambda x: all(i['publisher'].startswith('Press Information') for i in x['items'])
+        pool = [x for x in pool if gid == 'india' or not isp(x)]   # official PIB releases only appear in the India section
         pool.sort(key=lambda s: (-len({i['publisher'] for i in s['items']}), s['first_published']))
+        if gid == 'india':   # keep one official PIB release as the second India story when there is one
+            off = [x for x in pool if any(i['publisher'].startswith('Press Information') for i in x['items'])]
+            news = [x for x in pool if not isp(x)]
+            pool = (news[:1] + [off[0]] + news[1:]) if off and news else news
         for s in pool[:n * 3]:
             if len([c for c in chosen if c[0] == gid]) >= n: break
             txt = ''
@@ -33,7 +39,7 @@ def choose(stories, cap):
 def write_story(gid, s, src, txt):
     base = ("Source: %s, %s\nHeadline: %s\n\n%s" % (src['publisher'], src['url'], src['title'], txt))
     task = ("Write ONE spoken paragraph of 55 to 65 words for a family news audio briefing, in each of three languages: English, Hindi (Devanagari), Gujarati (Gujarati script). "
-            "Begin by naming the topic naturally, mention the source (%s) for the key claim, give the main facts and one line of context from the text only. "
+            "Begin by naming the topic naturally, mention the source (%s) for the key claim (if it is a government release, say clearly that this is what the government says, not independently confirmed), give the main facts and one line of context from the text only. "
             "Plain text, no bullet points, no markdown, no emojis. Numbers written the way they are spoken. "
             "Output exactly three lines, each starting with its tag and nothing else before it: EN: ... then HI: ... then GU: ..." % src['publisher'])
     raw = ai_writer.write(task, base, 'English, Hindi and Gujarati', tries=6).replace('*', '')

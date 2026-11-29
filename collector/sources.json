@@ -935,6 +935,21 @@
    "terms_checked": true,
    "enabled": true,
    "terms_note": "Terms page not found; its data pages say free to use under Carbon Brief CC licence (carbonbrief.org analysis page, search excerpt 28 Nov 2026). Article-text licence not confirmed."
+  },
+  {
+   "id": "pib-all",
+   "publisher": "Press Information Bureau (government of India)",
+   "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3",
+   "genres": [
+    "india"
+   ],
+   "access": "rss",
+   "type": "official",
+   "reliability_note": "Official government releases: report as the government's own claims.",
+   "terms_checked": true,
+   "enabled": true,
+   "terms_note": "PIB Copyright Policy (pib.gov.in/Content/132_2_Copyright-Policy.aspx): free reproduction, no prior approval, must be accurate and not misleading, source acknowledged. Checked 29 Nov 2026.",
+   "undated_ok": true
   }
  ]
 }
