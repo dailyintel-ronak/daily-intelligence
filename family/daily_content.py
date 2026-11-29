@@ -13,6 +13,12 @@ def article_text(url):
     raw = re.sub(r'(?is)<(script|style|nav|footer|header|aside)[^>]*>.*?</\1>', ' ', raw)
     ps = [html.unescape(re.sub(r'<[^>]+>', '', p)).strip() for p in re.findall(r'(?is)<p[^>]*>(.*?)</p>', raw)]
     return '\n'.join(p for p in ps if len(p) > 60)[:6000]
+def _is_news(txt, title):
+    """Skip site index pages: need real paragraphs and words from the headline in the body."""
+    words = {w for w in re.findall(r'[a-z]{5,}', title.lower())}
+    low = txt.lower()
+    hits = sum(1 for w in words if w in low)
+    return len([p for p in txt.split('\n') if len(p) > 80]) >= 3 and hits >= min(2, len(words))
 def choose(stories, cap):
     chosen, used = [], set()
     for gid, tags, n in PICK:
@@ -24,27 +30,33 @@ def choose(stories, cap):
             for it in s['items'][:3]:
                 txt = article_text(it['url'])
                 if len(txt) > 700: src = it; break
-            if len(txt) <= 700: continue
+            if len(txt) <= 700 or not _is_news(txt, src['title']): continue
             chosen.append((gid, s, src, txt)); used.add(s['id'])
     return chosen[:cap]
+def _nums(t): return {n.strip('.,').replace(',', '') for n in re.findall(r'\d[\d,]*\.?\d*', t)}
+
 def write_story(gid, s, src, txt):
     base = ("Source: %s, %s\nHeadline: %s\n\n%s" % (src['publisher'], src['url'], src['title'], txt))
     task = ("Write ONE spoken paragraph of 55 to 65 words for a family news audio briefing, in each of three languages: English, Hindi (Devanagari), Gujarati (Gujarati script). "
             "Begin by naming the topic naturally, mention the source (%s) for the key claim, give the main facts and one line of context from the text only. "
-            "Plain text, no bullet points, no markdown, no emojis. Numbers written the way they are spoken. "
+            "Plain text, no bullet points, no markdown, no emojis. Write every number as digits exactly as in the source text (for example 1.54 trillion, 11%); if you are not sure of a number, leave it out. "
             "Output exactly three lines, each starting with its tag and nothing else before it: EN: ... then HI: ... then GU: ..." % src['publisher'])
     for attempt in range(2):
-      try: return _parse(ai_writer.write(task, base, 'English, Hindi and Gujarati', tries=6).replace('*', ''))
+      try: return _parse(ai_writer.write(task, base, 'English, Hindi and Gujarati', tries=6).replace('*', ''), base)
       except RuntimeError as e:
         if attempt: raise
         print('retry story:', e, flush=True)
-def _parse(raw):
+def _parse(raw, base=None):
     out = {}
+    known = _nums(base) if base is not None else None
     for lang in ('en', 'hi', 'gu'):
         m = re.search(r'(?m)^\s*%s:\s*(.+)$' % lang.upper(), raw)
         if not m or len(m.group(1).split()) < 20: raise RuntimeError('bad format ' + lang)
         t = m.group(1); rng = {'en': 'A-Za-z', 'hi': '\u0900-\u097f', 'gu': '\u0a80-\u0aff'}[lang]
         if len(re.findall('[%s]' % rng, t)) < 0.6 * len(re.findall(r'[^\W\d_]', t)): raise RuntimeError('wrong script for ' + lang)
+        if known is not None:
+            bad = [n for n in _nums(t) if n not in known and not (n.isdigit() and int(n) <= 12) and n.rstrip('0.') not in known]
+            if bad: raise RuntimeError('number not in source: ' + ','.join(sorted(bad)))
         out[lang] = [m.group(1).strip()]
     time.sleep(8)
     return out
@@ -60,9 +72,11 @@ def main():
         res.append({'genre': gid, 'id': s['id'], 'headline': src['title'], 'source': src['publisher'], 'url': src['url'], **w})
         print('story', gid, src['publisher'], flush=True)
     n = len(res); date = ist.date().isoformat()
-    spoken = {'en': 'Good morning! This is your Daily Intelligence for %s. %d stories, in about five minutes.' % (ist.strftime('%A, the %d of %B'), n),
-              'hi': 'नमस्ते! ये है आपका डेली इंटेलिजेंस, %s। %d ख़बरें, बस पाँच मिनट में।' % (date, n),
-              'gu': 'નમસ્તે! આ છે તમારું ડેલી ઇન્ટેલિજન્સ, %s. %d સમાચાર, લગભગ પાંચ મિનિટમાં.' % (date, n)}
+    words = sum(len(r['en'][0].split()) for r in res if not r.get('extra'))
+    mins = max(1, round((words + 60) / 150)); core = len([r for r in res if not r.get('extra')])
+    spoken = {'en': 'Good morning! This is your Daily Intelligence for %s. %d stories, in about %d minutes.' % (ist.strftime('%A, the %d of %B'), core, mins),
+              'hi': 'नमस्ते! ये है आपका डेली इंटेलिजेंस, %s। %d ख़बरें, लगभग %d मिनट में।' % (date, core, mins),
+              'gu': 'નમસ્તે! આ છે તમારું ડેલી ઇન્ટેલિજન્સ, %s. %d સમાચાર, લગભગ %d મિનિટમાં.' % (date, core, mins)}
     bye = {'en': "And that's your briefing. These stories were written by an AI from named news sources. Thanks for listening.",
            'hi': 'और ये था आपका ब्रीफ़िंग। ये ख़बरें एक एआई ने नामित समाचार स्रोतों से लिखी हैं। सुनने के लिए शुक्रिया।',
            'gu': 'અને આ હતું તમારું બ્રીફિંગ. આ સમાચાર એક એઆઈએ નામાંકિત સમાચાર સ્રોતોમાંથી લખ્યા છે. સાંભળવા બદલ આભાર.'}
