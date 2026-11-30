@@ -42,7 +42,10 @@ def choose(stories, cap):
             chosen.append((gid, s, src, txt)); used.add(s['id'])
     core = [c for c in chosen if c[0] not in EXTRA][:cap]
     return core + [c for c in chosen if c[0] in EXTRA]
-def _nums(t): return {n.strip('.,').replace(',', '') for n in re.findall(r'\d[\d,]*\.?\d*', t)}
+import unicodedata
+def _nums(t):
+    t = ''.join(str(unicodedata.digit(c)) if c.isdigit() else c for c in t)
+    return {n.strip('.,').replace(',', '') for n in re.findall(r'\d[\d,]*\.?\d*', t)}
 
 def write_story(gid, s, src, txt):
     base = ("Source: %s, %s\nHeadline: %s\n\n%s" % (src['publisher'], src['url'], src['title'], txt))
