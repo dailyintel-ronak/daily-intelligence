@@ -39,7 +39,7 @@ def write_story(gid, s, src, txt):
     base = ("Source: %s, %s\nHeadline: %s\n\n%s" % (src['publisher'], src['url'], src['title'], txt))
     task = ("Write ONE spoken paragraph of 55 to 65 words for a family news audio briefing, in each of three languages: English, Hindi (Devanagari), Gujarati (Gujarati script). "
             "Begin by naming the topic naturally, mention the source (%s) for the key claim, give the main facts and one line of context from the text only. "
-            "Plain text, no bullet points, no markdown, no emojis. Write every number as digits exactly as in the source text (for example 1.54 trillion, 11%); if you are not sure of a number, leave it out. "
+            "Plain text, no bullet points, no markdown, no emojis. Write every number as digits exactly as in the source text (for example 1.54 trillion, 11%%); if you are not sure of a number, leave it out. "
             "Output exactly three lines, each starting with its tag and nothing else before it: EN: ... then HI: ... then GU: ..." % src['publisher'])
     for attempt in range(2):
       try: return _parse(ai_writer.write(task, base, 'English, Hindi and Gujarati', tries=6).replace('*', ''), base)
