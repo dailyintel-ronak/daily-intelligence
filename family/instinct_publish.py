@@ -1,5 +1,5 @@
 """Publish the Instinct edition: content JSON -> encrypted files -> gh-pages/instinct/ (normal commit, never force).
-usage: instinct_publish.py CONTENT.json [--dry-run]
+usage: instinct_publish.py CONTENT.json [--dry-run] [--with-app]   (--with-app also copies the current app files, family/pwa/*, to the site root)
 env: FAMILY_KEY or FAMILY_KEY_FILE (passphrase), GH_TOKEN_FILE (fine-grained token, contents write), REPO_URL (default the project repo)
 Only encrypted files are written. The live config.json (salt) is reused so the same family key opens both editions."""
 import os, sys, subprocess, shutil, tempfile, base64
@@ -22,6 +22,8 @@ def main():
             for f in os.listdir(gp+'/instinct'): shutil.copy(gp+'/instinct/'+f,out)
         subprocess.run([sys.executable,here+'/build_day.py',content,out,'--data-only'],check=True)
         os.remove(out+'/config.json')
+        if '--with-app' in sys.argv:
+            for f in os.listdir(here+'/pwa'): shutil.copy(here+'/pwa/'+f,gp+'/'+f)
         shutil.rmtree(gp+'/instinct',ignore_errors=True); shutil.copytree(out,gp+'/instinct')
         git('add','-A',cwd=gp)
         if not git('status','--porcelain',cwd=gp).strip(): print('nothing changed'); return
