@@ -4,7 +4,9 @@ import sys, os, re, json, html, time, datetime as dt, urllib.request, argparse, 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'collector'))
 import collect, ai_writer
 PICK = [('india', ['india', 'politics', 'mumbai'], 2), ('world', ['world'], 2), ('business', ['business'], 1),
-        ('tech', ['tech', 'science'], 1), ('health', ['health'], 1), ('sports', ['sports'], 1)]
+        ('tech', ['tech', 'science'], 1), ('health', ['health'], 1), ('sports', ['sports'], 1),
+        ('mumbai', ['mumbai'], 1), ('environment', ['environment'], 1), ('education', ['education'], 1)]
+EXTRA = {'mumbai', 'environment', 'education'}   # own tab only, not in the full briefing
 UA = {'User-Agent': 'Mozilla/5.0 (family-news-reader; personal non-commercial)'}
 def article_text(url):
     try:
@@ -23,7 +25,13 @@ def choose(stories, cap):
     chosen, used = [], set()
     for gid, tags, n in PICK:
         pool = [s for s in stories if set(s.get('genres', [])) & set(tags) and not set(s.get('genres', [])) & {'entertainment'} and s['id'] not in used]
+        isp = lambda x: all(i['publisher'].startswith('Press Information') for i in x['items'])
+        pool = [x for x in pool if gid == 'india' or not isp(x)]   # official PIB releases only appear in the India section
         pool.sort(key=lambda s: (-len({i['publisher'] for i in s['items']}), s['first_published']))
+        if gid == 'india':   # keep one official PIB release as the second India story when there is one
+            off = [x for x in pool if any(i['publisher'].startswith('Press Information') for i in x['items'])]
+            news = [x for x in pool if not isp(x)]
+            pool = (news[:1] + [off[0]] + news[1:]) if off and news else news
         for s in pool[:n * 3]:
             if len([c for c in chosen if c[0] == gid]) >= n: break
             txt = ''
@@ -32,13 +40,17 @@ def choose(stories, cap):
                 if len(txt) > 700: src = it; break
             if len(txt) <= 700 or not _is_news(txt, src['title']): continue
             chosen.append((gid, s, src, txt)); used.add(s['id'])
-    return chosen[:cap]
-def _nums(t): return {n.strip('.,').replace(',', '') for n in re.findall(r'\d[\d,]*\.?\d*', t)}
+    core = [c for c in chosen if c[0] not in EXTRA][:cap]
+    return core + [c for c in chosen if c[0] in EXTRA]
+import unicodedata
+def _nums(t):
+    t = ''.join(str(unicodedata.digit(c)) if c.isdigit() else c for c in t)
+    return {n.strip('.,').replace(',', '') for n in re.findall(r'\d[\d,]*\.?\d*', t)}
 
 def write_story(gid, s, src, txt):
     base = ("Source: %s, %s\nHeadline: %s\n\n%s" % (src['publisher'], src['url'], src['title'], txt))
     task = ("Write ONE spoken paragraph of 55 to 65 words for a family news audio briefing, in each of three languages: English, Hindi (Devanagari), Gujarati (Gujarati script). "
-            "Begin by naming the topic naturally, mention the source (%s) for the key claim, give the main facts and one line of context from the text only. "
+            "Begin by naming the topic naturally, mention the source (%s) for the key claim (if it is a government release, say clearly that this is what the government says, not independently confirmed), give the main facts and one line of context from the text only. "
             "Plain text, no bullet points, no markdown, no emojis. Write every number as digits exactly as in the source text (for example 1.54 trillion, 11%%); if you are not sure of a number, leave it out. "
             "Output exactly three lines, each starting with its tag and nothing else before it: EN: ... then HI: ... then GU: ..." % src['publisher'])
     for attempt in range(2):
@@ -69,7 +81,7 @@ def main():
         try: w = write_story(gid, s, src, txt)
         except Exception as e:
             print('skip', gid, e, flush=True); continue
-        res.append({'genre': gid, 'id': s['id'], 'headline': src['title'], 'source': src['publisher'], 'url': src['url'], **w})
+        res.append({'genre': gid, 'id': s['id'], 'headline': src['title'], 'source': src['publisher'], 'url': src['url'], 'extra': gid in EXTRA, **w})
         print('story', gid, src['publisher'], flush=True)
     n = len(res); date = ist.date().isoformat()
     words = sum(len(r['en'][0].split()) for r in res if not r.get('extra'))

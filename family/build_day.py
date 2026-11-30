@@ -9,7 +9,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 import edge_tts
 VOICES={'m':{'en':'en-IN-PrabhatNeural','hi':'hi-IN-MadhurNeural','gu':'gu-IN-NiranjanNeural'},
         'f':{'en':'en-IN-NeerjaNeural','hi':'hi-IN-SwaraNeural','gu':'gu-IN-DhwaniNeural'}}
-GENRES={'india':'India and politics','world':'World','business':'Business and markets','tech':'Science and tech','health':'Health','sports':'Sports','bollywood':'Bollywood','social':'Social media','beauty':'Beauty'}
+GENRES={'india':'India and politics','world':'World','business':'Business and markets','tech':'Science and tech','health':'Health','sports':'Sports','bollywood':'Bollywood','social':'Social media','beauty':'Beauty','mumbai':'Mumbai and Maharashtra','environment':'Nature and climate','education':'Education and exams'}
 CACHE=os.environ.get('DI_TTS_CACHE','/tmp/di/ttscache'); ITER=600000; GAP=0.4; STORY_GAP=0.9
 def sents(t): return [x.strip() for x in re.split(r'(?<=[.!?।])\s+',t.strip()) if x.strip()]
 async def tts1(text,voice,path):
@@ -58,7 +58,7 @@ def main():
         p=f'd-{date}_{name}.enc'; open(f'{out}/{p}','wb').write(enc(data)); return p
     with tempfile.TemporaryDirectory() as tmp:
         for l in ('en','hi','gu'):
-            full=C['intro'][l]+[p for s in stories for p in s[l]]+C['outro'][l]
+            full=C['intro'][l]+[p for s in stories if not s.get('extra') for p in s[l]]+C['outro'][l]
             items[f'all_{l}']={'paras':full}
             sets=[('all',full)]+[(g,[p for s in stories if s['genre']==g for p in s[l]]) for g in genres]
             for g,paras in sets:
