@@ -1,7 +1,7 @@
 """Build one day: content/DATE.json -> encrypted static site in site/ (keeps the last 7 days).
 content JSON: {"date","label","stories":[{"genre","id","en":[paras],"hi":[...],"gu":[...]}], "intro":{en,hi,gu}, "outro":{...}}
 Full briefing = intro + all stories + outro; each genre = its stories only. Voices: Edge neural, male + female, same text.
-usage: build_day.py CONTENT.json OUTDIR [--quick]   env FAMILY_KEY (passphrase), or FAMILY_KEY_FILE"""
+usage: build_day.py CONTENT.json OUTDIR [--quick] [--data-only]   env FAMILY_KEY (passphrase), or FAMILY_KEY_FILE"""
 import hashlib, sys, os, json, base64, asyncio, shutil, subprocess, tempfile, re
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -50,8 +50,11 @@ def main():
     key=PBKDF2HMAC(hashes.SHA256(),32,salt,ITER).derive(pw.encode())
     enc=lambda d:(lambda iv:iv+AESGCM(key).encrypt(iv,d,None))(os.urandom(12))
     os.makedirs(out,exist_ok=True)
-    for f in os.listdir(os.path.dirname(__file__)+'/pwa'): shutil.copy(os.path.dirname(__file__)+'/pwa/'+f,out)
-    json.dump({'salt':base64.b64encode(salt).decode(),'iter':ITER},open(cfg,'w'))
+    data_only='--data-only' in sys.argv   # Instinct edition: keep the live salt (config.json must already be in OUT), do not copy app files
+    if data_only and not os.path.exists(cfg): sys.exit('--data-only needs the live config.json in OUTDIR')
+    if not data_only:
+        for f in os.listdir(os.path.dirname(__file__)+'/pwa'): shutil.copy(os.path.dirname(__file__)+'/pwa/'+f,out)
+        json.dump({'salt':base64.b64encode(salt).decode(),'iter':ITER},open(cfg,'w'))
     stories=C['stories'][:2] if quick else C['stories']
     genres=sorted({s['genre'] for s in stories}); items={}
     def put(name,data):
