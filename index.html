@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f0e4"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>Daily Intelligence</title>
+<style>
+:root{--bg:#f6f0e4;--tx:#1f2a37;--card:#fffaf0;--card2:#e8f0e4;--ac:#2f6f62;--ac2:#245a4f;--mut:#566170;--bd:#d9cfb8;--on:#fff}
+body.dark{--bg:#14202a;--tx:#f2efe6;--card:#1f2e3a;--card2:#24402f;--ac:#5fb59f;--ac2:#7cc9b4;--mut:#b4bfca;--bd:#38505f;--on:#10201b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,'Noto Sans Devanagari','Noto Sans Gujarati',sans-serif;background:var(--bg);color:var(--tx);font-size:calc(20px*var(--fs,1));line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:16px 16px 70px}
+header{display:flex;align-items:center;gap:10px;padding:6px 0 10px}header .lg{width:46px;height:46px;border-radius:14px;background:var(--ac);color:var(--on);display:grid;place-items:center;font-size:26px;font-weight:700}
+header b{font-size:1.15em;display:block;line-height:1.2}header small{color:var(--mut);font-size:.8em}header .sp{flex:1}
+h1{font-size:1.7em;margin:8px 0;line-height:1.25}h2{font-size:1.25em;margin:20px 0 8px}
+button{font:inherit;min-height:56px;padding:12px 18px;margin:6px 0;width:100%;border:2px solid transparent;border-radius:18px;background:var(--ac);color:var(--on);font-weight:700;cursor:pointer}
+button:active{transform:scale(.98);filter:brightness(.9)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #e0a100;outline-offset:2px}
+button.alt{background:var(--card);color:var(--tx);border-color:var(--bd)}button.on{background:var(--ac);color:var(--on);border-color:var(--ac2)}
+button.sm{width:auto;min-height:48px;padding:8px 16px;font-size:.85em}
+.row{display:flex;gap:8px}.row>button{flex:1;width:auto}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:24px;padding:16px 18px;margin:12px 0}
+.hero{background:var(--card2);border-color:var(--ac)}.hero .big{font-size:1.25em;font-weight:700}
+.note{color:var(--mut);font-size:.8em}.badge{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--card);border:1px solid var(--bd);font-size:.75em;margin-top:4px}
+details.grp{background:var(--card);border:2px solid var(--bd);border-radius:24px;margin:10px 0;padding:0 14px}summary{font-weight:700;font-size:1.1em;padding:16px 4px;cursor:pointer;min-height:56px}
+details.grp button{margin:4px 0 8px}
+input[type=password],input[type=text]{font:inherit;width:100%;padding:16px;border-radius:16px;border:2px solid var(--bd);background:var(--card);color:var(--tx);margin:8px 0}
+#au{display:none}
+.pl{background:var(--card2);border:2px solid var(--ac);border-radius:28px;padding:16px;margin:12px 0}
+.pl .t{font-weight:700;font-size:1.05em}.pl .ctl{display:flex;gap:8px;align-items:center;margin:10px 0}
+.pl .ctl button{margin:0;flex:1}.pl #pp2{flex:2;min-height:84px;font-size:1.4em;border-radius:42px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ac)}.tm{display:flex;justify-content:space-between;font-weight:700}
+.para{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:6px 18px;margin:10px 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){button{transition:transform .08s}}
+</style></head><body><main>
+<header><div class="lg" aria-hidden="true">D</div><div><b>Daily Intelligence</b><small id="hdate"></small></div><div class="sp"></div><button class="alt sm" id="dk" aria-label="Dark mode"></button></header>
+<div id="msg" class="note" role="status"></div>
+<audio id="au"></audio>
+<section id="setup" hidden><h1 id="t_setup"></h1><input id="pw" type="password" placeholder="Family key" autocomplete="off" aria-label="Family key"><button class="alt" id="sh" type="button"></button><button id="go"></button></section>
+<section id="home" hidden>
+ <h1 id="welcome"></h1>
+ <div class="row" id="langs" role="group" aria-label="Language"></div>
+ <div class="row" id="modes" role="group" aria-label="Edition"></div>
+ <div class="card hero"><div class="note" id="edl"></div><div class="note" id="mnote" role="status"></div><div class="big" id="tb"></div><div id="dur" class="note"></div><button id="listen"></button><div class="row"><button class="alt" id="vm"></button><button class="alt" id="vf"></button></div></div>
+ <div id="mini" class="card" hidden><div class="note" id="minit"></div><button class="alt" id="back2pl"></button></div>
+ <h2 id="t_exp"></h2><div id="grps"></div>
+ <button class="alt" id="arch"></button>
+ <h2 id="t_set"></h2><div class="row"><button class="alt" id="sm"></button><button class="alt" id="sp"></button></div><button class="alt" id="lock"></button>
+</section>
+<section id="arc" hidden><button class="alt" id="ah"></button><h1 id="t_arc"></h1><div id="al"></div></section>
+<section id="view" hidden>
+ <button class="alt" id="vh"></button>
+ <div class="pl"><div class="t" id="pt"></div><div class="note" id="ps"></div><div id="resume" hidden><button id="rs"></button><button class="alt" id="rst"></button></div>
+  <input type="range" id="sk" min="0" max="1000" value="0" aria-label="Progress"><div class="tm"><span id="cur">0:00</span><span id="tot">0:00</span></div>
+  <div class="ctl"><button class="alt" id="b10"></button><button id="pp2"></button><button class="alt" id="f10"></button></div>
+  <div class="row"><button class="alt" id="spd"></button><button class="alt" id="rest"></button></div></div>
+ <div class="row"><button class="alt sm" id="sm2">A-</button><button class="alt sm" id="sp2">A+</button></div>
+ <div id="tx"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+const UI={
+en:{free:"Free edition",inst:"Instinct edition",nr:"Instinct edition is not ready yet. Playing the Free edition.",setup:'Welcome. Enter the family key once.',show:'Show key',hide:'Hide key',go:'Save and start',welcome:'Good to see you',tb:"Today's Briefing",listen:'Listen',male:'Male voice',female:'Female voice',ed:'Edition available',explore:'Explore by topic',arch:'Older editions',home:'Home',settings:'Reading size',lock:'Lock and forget the key on this phone',pause:'Pause',resume:'Resume',cont:'Continue from',again:'Start again',restart:'Restart',back:'Back 10 seconds',fwd:'Forward 10 seconds',speed:'Speed',saved:'Saved on this phone',net:'Needs internet',min:'min',full:'Full briefing',wrong:'That key did not work. Ask Ronak.',offline:'Open once with internet first.',playing:'Now playing',resumeto:'Playing',noaud:'Audio for this section is not ready yet.',dark:'Dark mode',light:'Light mode',open:'Open',arcT:'Older editions',cur:'Continue listening',lang:'Language'},
+hi:{free:"फ्री संस्करण",inst:"इंस्टिंक्ट संस्करण",nr:"इंस्टिंक्ट संस्करण अभी तैयार नहीं है। फ्री संस्करण चल रहा है।",setup:'स्वागत है। परिवार की कुंजी एक बार डालें।',show:'कुंजी दिखाएँ',hide:'कुंजी छिपाएँ',go:'सहेजें और शुरू करें',welcome:'नमस्ते',tb:'आज का समाचार सार',listen:'सुनें',male:'पुरुष आवाज़',female:'महिला आवाज़',ed:'आज का अंक तैयार है',explore:'विषय चुनें',arch:'पुराने अंक',home:'मुख्य पृष्ठ',settings:'पढ़ने का आकार',lock:'लॉक करें और इस फ़ोन से कुंजी हटाएँ',pause:'रोकें',resume:'फिर चालू करें',cont:'यहाँ से जारी रखें',again:'शुरू से सुनें',restart:'फिर से शुरू',back:'10 सेकंड पीछे',fwd:'10 सेकंड आगे',speed:'गति',saved:'इस फ़ोन में सहेजा है',net:'इंटरनेट चाहिए',min:'मिनट',full:'पूरा समाचार सार',wrong:'यह कुंजी सही नहीं है। रोनक से पूछें।',offline:'पहले एक बार इंटरनेट से खोलें।',playing:'अभी चल रहा है',resumeto:'चल रहा है',noaud:'इस भाग की आवाज़ अभी तैयार नहीं है।',dark:'अँधेरा रंग',light:'हल्का रंग',open:'खोलें',arcT:'पुराने अंक',cur:'सुनना जारी रखें',lang:'भाषा'},
+gu:{free:"ફ્રી આવૃત્તિ",inst:"ઇન્સ્ટિંક્ટ આવૃત્તિ",nr:"ઇન્સ્ટિંક્ટ આવૃત્તિ હજી તૈયાર નથી. ફ્રી આવૃત્તિ ચાલે છે.",setup:'સ્વાગત છે. કુટુંબની ચાવી એક વાર લખો.',show:'ચાવી બતાવો',hide:'ચાવી છુપાવો',go:'સાચવો અને શરૂ કરો',welcome:'નમસ્તે',tb:'આજનું સમાચાર સંક્ષેપ',listen:'સાંભળો',male:'પુરુષ અવાજ',female:'સ્ત્રી અવાજ',ed:'આજનો અંક તૈયાર છે',explore:'વિષય પસંદ કરો',arch:'જૂના અંક',home:'મુખ્ય પાનું',settings:'વાંચવાનું કદ',lock:'લૉક કરો અને આ ફોનમાંથી ચાવી કાઢો',pause:'થોભો',resume:'ફરી ચાલુ કરો',cont:'અહીંથી આગળ સાંભળો',again:'શરૂઆતથી સાંભળો',restart:'ફરી શરૂ કરો',back:'10 સેકન્ડ પાછળ',fwd:'10 સેકન્ડ આગળ',speed:'ઝડપ',saved:'આ ફોનમાં સચવાયેલું છે',net:'ઇન્ટરનેટ જોઈએ',min:'મિનિટ',full:'પૂરું સમાચાર સંક્ષેપ',wrong:'આ ચાવી ખોટી છે. રોનકને પૂછો.',offline:'પહેલા એક વાર ઇન્ટરનેટથી ખોલો.',playing:'હમણાં ચાલે છે',resumeto:'ચાલે છે',noaud:'આ ભાગનો અવાજ હજી તૈયાર નથી.',dark:'ઘેરો રંગ',light:'હળવો રંગ',open:'ખોલો',arcT:'જૂના અંક',cur:'સાંભળવાનું ચાલુ રાખો',lang:'ભાષા'}};
+const GN={india:{en:'India and politics',hi:'भारत और राजनीति',gu:'ભારત અને રાજકારણ'},mumbai:{en:'Mumbai and Maharashtra',hi:'मुंबई और महाराष्ट्र',gu:'મુંબઈ અને મહારાષ્ટ્ર'},world:{en:'World',hi:'दुनिया',gu:'દુનિયા'},business:{en:'Business and economy',hi:'व्यापार और अर्थव्यवस्था',gu:'વેપાર અને અર્થતંત્ર'},tech:{en:'Science and technology',hi:'विज्ञान और तकनीक',gu:'વિજ્ઞાન અને ટેકનોલોજી'},health:{en:'Health',hi:'स्वास्थ्य',gu:'સ્વાસ્થ્ય'},education:{en:'Education',hi:'शिक्षा',gu:'શિક્ષણ'},environment:{en:'Nature and climate',hi:'प्रकृति और मौसम',gu:'કુદરત અને હવામાન'},sports:{en:'Sports',hi:'खेल',gu:'રમતગમત'},bollywood:{en:'Bollywood',hi:'बॉलीवुड',gu:'બોલીવુડ'},social:{en:'Social media',hi:'सोशल मीडिया',gu:'સોશિયલ મીડિયા'},beauty:{en:'Beauty',hi:'सौंदर्य',gu:'સૌંદર્ય'}};
+const GR=[{n:{en:'News at home and abroad',hi:'देश और दुनिया',gu:'દેશ અને દુનિયા'},g:['india','mumbai','world']},{n:{en:'Money and work',hi:'पैसा और काम',gu:'પૈસા અને કામ'},g:['business']},{n:{en:'Science, health and learning',hi:'विज्ञान, स्वास्थ्य और शिक्षा',gu:'વિજ્ઞાન, સ્વાસ્થ્ય અને શિક્ષણ'},g:['tech','health','education','environment']},{n:{en:'Sports and entertainment',hi:'खेल और मनोरंजन',gu:'રમત અને મનોરંજન'},g:['sports','bollywood','social','beauty']}];
+const LN={en:'English',hi:'हिन्दी',gu:'ગુજરાતી'};
+let MODE=localStorage.getItem('mode')||'free',IDXF,IDXI,FB=false;
+let K,IDX,DAY,L=localStorage.getItem('l')||'en',V=localStorage.getItem('v')||'m',FS=+localStorage.getItem('fs')||1,cur=null,url,SPD=[0.75,1,1.25,1.5,2],SI=+(localStorage.getItem('spd')||1);
+const t=k=>UI[L][k],au=$('au'),mmss=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const POS=()=>JSON.parse(localStorage.getItem('pos')||'{}');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+async function key(pw){const c=await (await fetch('config.json',{cache:'no-store'})).json();const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFKC')),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(c.salt),iterations:c.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function dec(p){const r=await fetch(p);if(!r.ok)throw new Error(p);const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12))}
+async function loadIdx(p){const a=await fetch(p,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(p);return r.arrayBuffer()});const b=new Uint8Array(a);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12))))}
+async function loadI(){try{const j=await loadIdx('instinct/index.enc');if(!j.days||!j.days.length)return null;j.days.forEach(d=>{d.src='i';Object.values(d.items).forEach(it=>{['audio_m','audio_f'].forEach(k=>{if(it[k])it[k]='instinct/'+it[k]})})});return j}catch(e){return null}}
+function pick(){FB=false;IDX=IDXF;if(MODE==='instinct'){if(IDXI&&IDXI.days[0].date>=IDXF.days[0].date)IDX=IDXI;else FB=true}DAY=null}
+async function start(pw){try{K=await key(pw);IDXF=await loadIdx('index.enc');IDXF.days.forEach(d=>d.src='f');IDXI=await loadI();pick();localStorage.setItem('k',pw);return true}catch(e){return false}}
+
+function show(id){['setup','home','arc','view'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function dark(on){document.body.classList.toggle('dark',on);localStorage.setItem('dm',on?'1':'');$('dk').textContent=on?t('light'):t('dark');document.querySelector('meta[name=theme-color]').content=on?'#14202a':'#f6f0e4'}
+function labels(){document.documentElement.lang=L;document.documentElement.style.setProperty('--fs',FS);
+ $('t_setup').textContent=t('setup');$('go').textContent=t('go');$('sh').textContent=$('pw').type==='password'?t('show'):t('hide');
+ $('welcome').textContent=t('welcome');$('tb').textContent=t('tb');$('listen').textContent='\u25B6  '+t('listen');$('vm').textContent=t('male');$('vf').textContent=t('female');
+ $('vm').className=V==='m'?'on':'alt';$('vf').className=V==='f'?'on':'alt';$('t_exp').textContent=t('explore');$('arch').textContent=t('arch');$('t_set').textContent=t('settings');$('lock').textContent=t('lock');
+ $('sm').textContent='A-';$('sp').textContent='A+';$('ah').textContent='\u2190 '+t('home');$('vh').textContent='\u2190 '+t('home');$('t_arc').textContent=t('arcT');$('back2pl').textContent=t('cur');
+ $('b10').textContent='\u21B6 10';$('b10').setAttribute('aria-label',t('back'));$('f10').textContent='10 \u21B7';$('f10').setAttribute('aria-label',t('fwd'));$('rest').textContent=t('restart');$('rs').textContent=t('cont');$('rst').textContent=t('again');
+ $('modes').innerHTML=['free','instinct'].map(m=>`<button class="${m===MODE?'on':'alt'}" data-m="${m}">${t(m==='free'?'free':'inst')}</button>`).join('');
+ $('langs').innerHTML=Object.keys(LN).map(l=>`<button class="${l===L?'on':'alt'}" data-l="${l}" lang="${l}">${LN[l]}</button>`).join('');
+ dark(document.body.classList.contains('dark'));ppl();spl()}
+function ppl(){$('pp2').textContent=au.paused?'\u25B6  '+(au.currentTime>1?t('resume'):t('listen')):'\u275A\u275A  '+t('pause');$('pp2').setAttribute('aria-label',$('pp2').textContent)}
+function spl(){au.playbackRate=SPD[SI];au.defaultPlaybackRate=SPD[SI];$('spd').textContent=t('speed')+' '+SPD[SI]+'x'}
+function words(a){return a.join(' ').split(/\s+/).length}
+function est(it){return it&&it.paras?Math.max(1,Math.round(words(it.paras)/150)):0}
+async function boot(){const pw=localStorage.getItem('k');if(!pw){show('setup');labels();return}
+ if(!await start(pw)){$('msg').textContent=navigator.onLine?t('wrong'):t('offline');show('setup');labels();return}
+ DAY=IDX.days[0];home()}
+function home(){DAY=DAY||IDX.days[0];show('home');$('msg').textContent='';$('hdate').textContent=DAY.label;$('mnote').textContent=FB?t('nr'):'';$('edl').textContent='\u2713 '+t('ed')+' \u00B7 '+DAY.label;
+ const it=DAY.items['all_'+L];$('dur').textContent=it?'\u2248 '+est(it)+' '+t('min'):'';
+ $('grps').innerHTML=GR.map(gr=>{const gs=gr.g.filter(g=>DAY.genres.includes(g));if(!gs.length)return'';return`<details class="grp"><summary>${gr.n[L]}</summary>${gs.map(g=>`<button class="alt" data-g="${g}">${(GN[g]||{})[L]||g} \u00B7 ${est(DAY.items[g+'_'+L])} ${t('min')}</button>`).join('')}</details>`}).join('');
+ $('mini').hidden=!cur||au.paused&&au.currentTime<1;labels()}
+async function openItem(g){const key=DAY.src+'|'+DAY.date+'|'+L+'|'+g+'|'+V;const it=DAY.items[g+'_'+L];show('view');$('tx').innerHTML='';
+ const name=g==='all'?t('full'):((GN[g]||{})[L]||g);$('pt').textContent=name;$('ps').textContent=t('playing')+': '+LN[L]+' \u00B7 '+DAY.label+' \u00B7 '+(V==='m'?t('male'):t('female'));
+ $('tx').innerHTML=(it?it.paras:[]).map(p=>`<div class="para" lang="${L}"><p>${p.replace(/</g,'&lt;')}</p></div>`).join('');
+ const a=it&&it['audio_'+V];if(!a){$('ps').textContent=t('noaud');return}
+ const inCache=window.caches?await caches.match(a):null;$('ps').textContent+=' \u00B7 '+(inCache?t('saved'):t('net'));
+ if(cur===key){upd();return}
+ save();cur=key;$('resume').hidden=true;au.removeAttribute('src');const b=await dec(a);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));au.src=url;au.load();
+ au.onloadedmetadata=()=>{spl();const p=POS()[key]||0;$('tot').textContent=mmss(au.duration);if(p>5&&p<au.duration-5){$('rs').dataset.p=p;$('rs').textContent=t('cont')+' '+mmss(p);$('resume').hidden=false}upd()}}
+function upd(){$('cur').textContent=mmss(au.currentTime);$('tot').textContent=mmss(au.duration);$('sk').value=au.duration?au.currentTime/au.duration*1000:0;ppl()}
+function save(){if(!cur||!au.duration)return;const p=POS();p[cur]=au.currentTime>au.duration-5?0:au.currentTime;localStorage.setItem('pos',JSON.stringify(p))}
+au.addEventListener('timeupdate',()=>{if(!$('view').hidden)upd();if(Math.floor(au.currentTime)%3===0)save()});au.addEventListener('pause',()=>{save();ppl()});au.addEventListener('play',()=>{spl();ppl()});au.addEventListener('ended',()=>{save();ppl()});
+$('pp2').onclick=()=>{au.paused?au.play():au.pause()};$('rs').onclick=()=>{au.currentTime=+$('rs').dataset.p;$('resume').hidden=true;au.play()};$('rst').onclick=()=>{au.currentTime=0;$('resume').hidden=true;au.play()};$('rest').onclick=()=>{au.currentTime=0;au.play()};
+$('b10').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-10)};$('f10').onclick=()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+10)};
+$('sk').oninput=()=>{if(au.duration)au.currentTime=$('sk').value/1000*au.duration};
+$('spd').onclick=()=>{SI=(SI+1)%SPD.length;localStorage.setItem('spd',SI);spl()};
+$('listen').onclick=()=>{openItem('all').then(()=>{if(au.paused)au.play().catch(()=>{})})};
+$('back2pl').onclick=()=>{show('view')};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){L=b.dataset.l;localStorage.setItem('l',L);cur=null;au.pause();home()}
+ if(b.dataset.m){MODE=b.dataset.m;localStorage.setItem('mode',MODE);cur=null;au.pause();pick();home()}
+ if(b.dataset.g)openItem(b.dataset.g);if(b.dataset.d){DAY=IDX.days.find(d=>d.date===b.dataset.d);home()}});
+$('vm').onclick=()=>{V='m';localStorage.setItem('v',V);cur=null;au.pause();labels()};$('vf').onclick=()=>{V='f';localStorage.setItem('v',V);cur=null;au.pause();labels()};
+$('vh').onclick=home;$('ah').onclick=home;
+$('arch').onclick=()=>{show('arc');$('al').innerHTML=IDX.days.map(d=>`<button class="alt" data-d="${d.date}">${d.label}</button>`).join('')};
+function fs(d){FS=Math.min(1.5,Math.max(.85,FS+d));localStorage.setItem('fs',FS);labels()}
+$('sm').onclick=()=>fs(-.1);$('sp').onclick=()=>fs(.1);$('sm2').onclick=()=>fs(-.1);$('sp2').onclick=()=>fs(.1);
+$('dk').onclick=()=>dark(!document.body.classList.contains('dark'));
+$('sh').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'password';labels()};
+$('go').onclick=async()=>{if(await start($('pw').value)){$('pw').value='';boot()}else $('msg').textContent=t('wrong')};
+$('lock').onclick=()=>{au.pause();au.removeAttribute('src');cur=null;K=null;IDX=null;DAY=null;['k'].forEach(x=>localStorage.removeItem(x));$('msg').textContent='';show('setup');labels()};
+if(localStorage.getItem('dm'))document.body.classList.add('dark');labels();boot();
+</script></body></html>
