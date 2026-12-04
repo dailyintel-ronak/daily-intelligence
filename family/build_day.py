@@ -7,6 +7,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 import edge_tts
+import quality
 VOICES={'m':{'en':'en-IN-PrabhatNeural','hi':'hi-IN-MadhurNeural','gu':'gu-IN-NiranjanNeural'},
         'f':{'en':'en-IN-NeerjaNeural','hi':'hi-IN-SwaraNeural','gu':'gu-IN-DhwaniNeural'}}
 GENRES={'india':'India and politics','world':'World','business':'Business and markets','tech':'Science and tech','health':'Health','sports':'Sports','bollywood':'Bollywood','social':'Social media','beauty':'Beauty','mumbai':'Mumbai and Maharashtra','environment':'Nature and climate','education':'Education and exams'}
@@ -26,6 +27,10 @@ async def tts(text,voice,path):
             for s in sents(text):
                 await tts1(s,voice,path+'.s'); out.write(open(path+'.s','rb').read())
         os.remove(path+'.s')
+def _duration(path):
+    r=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',path],capture_output=True,text=True)
+    try: return float(r.stdout.strip())
+    except ValueError: return 0.0
 def audio(paras,voice,out,tmp):
     """one mp3 per paragraph, trimmed silence, joined with small gaps"""
     files=[]
@@ -66,10 +71,24 @@ def main():
             sets=[('all',full)]+[(g,[p for s in stories if s['genre']==g for p in s[l]]) for g in genres]
             for g,paras in sets:
                 if g!='all': items[f'{g}_{l}']={'paras':paras}
+                if g=='all': continue   # built after the genre sets so the intro can state the real length
                 for v in 'mf':
                     o=f'{tmp}/{g}_{l}_{v}.mp3'; audio(paras,VOICES[v][l],o,tmp)
                     items[f'{g}_{l}'][f'audio_{v}']=put(f'{g}_{l}_{v}',open(o,'rb').read())
                     print('audio',g,l,v,flush=True)
+            allmp3={}
+            for v in 'mf':
+                o=f'{tmp}/all_{l}_{v}.mp3'; audio(full,VOICES[v][l],o,tmp); allmp3[v]=o
+            secs=max(_duration(allmp3[v]) for v in 'mf')
+            fixed=quality.fix_intro_minutes(full[0],l,max(1,round(secs/60)))
+            if fixed!=full[0]:
+                print('intro minutes corrected to',max(1,round(secs/60)),'for',l,flush=True)
+                full[0]=fixed; items[f'all_{l}']['paras']=full
+                for v in 'mf':
+                    o=f'{tmp}/all_{l}_{v}_fix.mp3'; audio(full,VOICES[v][l],o,tmp); allmp3[v]=o
+            for v in 'mf':
+                items[f'all_{l}'][f'audio_{v}']=put(f'all_{l}_{v}',open(allmp3[v],'rb').read())
+                print('audio','all',l,v,flush=True)
     idxp=f'{out}/index.enc'; days=[]
     if os.path.exists(idxp):
         b=open(idxp,'rb').read()

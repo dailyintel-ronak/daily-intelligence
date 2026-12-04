@@ -2,7 +2,7 @@
 usage: daily_content.py OUT.json [--max 7]   (env DI_AI + provider key). Only public news text is sent to the AI."""
 import sys, os, re, json, html, time, datetime as dt, urllib.request, argparse, types
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'collector'))
-import collect, ai_writer
+import collect, ai_writer, quality
 PICK = [('india', ['india', 'politics', 'mumbai'], 2), ('world', ['world'], 2), ('business', ['business'], 1),
         ('tech', ['tech', 'science'], 1), ('health', ['health'], 1), ('sports', ['sports'], 1),
         ('mumbai', ['mumbai'], 1), ('environment', ['environment'], 1), ('education', ['education'], 1)]
@@ -39,6 +39,8 @@ def choose(stories, cap):
                 txt = article_text(it['url'])
                 if len(txt) > 700: src = it; break
             if len(txt) <= 700 or not _is_news(txt, src['title']): continue
+            if any(quality.same_event(src['title'] + ' ' + txt[:800], c[2]['title'] + ' ' + c[3][:800]) for c in chosen):
+                print('dedupe: same event as an earlier pick, skipping:', src['title'][:60], flush=True); continue
             chosen.append((gid, s, src, txt)); used.add(s['id'])
     core = [c for c in chosen if c[0] not in EXTRA][:cap]
     return core + [c for c in chosen if c[0] in EXTRA]
@@ -50,7 +52,8 @@ def _nums(t):
 def write_story(gid, s, src, txt):
     base = ("Source: %s, %s\nHeadline: %s\n\n%s" % (src['publisher'], src['url'], src['title'], txt))
     task = ("Write ONE spoken paragraph of 55 to 65 words for a family news audio briefing, in each of three languages: English, Hindi (Devanagari), Gujarati (Gujarati script). "
-            "Begin by naming the topic naturally, mention the source (%s) for the key claim (if it is a government release, say clearly that this is what the government says, not independently confirmed), give the main facts and one line of context from the text only. "
+            "Cover only the single event in the headline; do not mention other news items, even in one line. "
+            "Begin by naming the topic naturally, mention the source (%s) for the key claim. Attribute each claim to whoever is named in the text (the police, a court, a minister, an organisation). Say 'the government says' ONLY when the source is a government press release. "
             "Plain text, no bullet points, no markdown, no emojis. Write every number as digits exactly as in the source text (for example 1.54 trillion, 11%%); if you are not sure of a number, leave it out. "
             "Output exactly three lines, each starting with its tag and nothing else before it: EN: ... then HI: ... then GU: ..." % src['publisher'])
     for attempt in range(2):
@@ -69,6 +72,9 @@ def _parse(raw, base=None):
         if known is not None:
             bad = [n for n in _nums(t) if n not in known and not (n.isdigit() and int(n) <= 12) and n.rstrip('0.') not in known]
             if bad: raise RuntimeError('number not in source: ' + ','.join(sorted(bad)))
+            if lang == 'en':
+                fe = quality.foreign_entities(t, base)
+                if len(fe) >= 2: raise RuntimeError('off-source entities: ' + ','.join(fe[:5]))
         out[lang] = [m.group(1).strip()]
     time.sleep(8)
     return out
@@ -85,7 +91,7 @@ def main():
         print('story', gid, src['publisher'], flush=True)
     n = len(res); date = ist.date().isoformat()
     words = sum(len(r['en'][0].split()) for r in res if not r.get('extra'))
-    mins = max(1, round((words + 60) / 150)); core = len([r for r in res if not r.get('extra')])
+    mins = max(1, round((words + 60) / 125)); core = len([r for r in res if not r.get('extra')])
     spoken = {'en': 'Good morning! This is your Daily Intelligence for %s. %d stories, in about %d minutes.' % (ist.strftime('%A, the %d of %B'), core, mins),
               'hi': 'नमस्ते! ये है आपका डेली इंटेलिजेंस, %s। %d ख़बरें, लगभग %d मिनट में।' % (date, core, mins),
               'gu': 'નમસ્તે! આ છે તમારું ડેલી ઇન્ટેલિજન્સ, %s. %d સમાચાર, લગભગ %d મિનિટમાં.' % (date, core, mins)}
