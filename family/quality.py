@@ -121,3 +121,34 @@ def fix_intro_minutes(text, lang, mins):
     if not m or int(re.search(r'\d+', m.group(0)).group(0)) == mins:
         return text
     return text[:m.start()] + _REP[lang](mins) + text[m.end():]
+
+_CORR_TITLE = re.compile(
+    r'^\s*(?:(?:author|publisher|editorial)\s+)?'
+    r'(?:correction|corrigendum|erratum|errata|retraction(?:\s+note)?|expression of concern)s?'
+    r'(?:\s+(?:to|of|for|in))?\s*[:\-\u2013\u2014]', re.I)
+_CORR_OPEN = re.compile(
+    r'\b(author correction|publisher correction|this (?:article|paper|story) (?:has been|was) corrected|'
+    r'an earlier version of this|corrects? an earlier (?:version|article)|published in error)\b', re.I)
+
+def is_correction_notice(title, text=''):
+    """True when the item IS a correction, erratum, retraction or publisher notice, so it is not news.
+    Label-style titles count ('Author Correction: ...', 'Correction to: ...', 'Retraction Note: ...',
+    'Expression of Concern: ...'); a colon or dash must follow the label, so reporting about corrections
+    ('Corrections to the scientific record need to be ...') is kept. Otherwise the item must identify
+    itself as a correction in its own opening lines, which ordinary reporting does not."""
+    if _CORR_TITLE.search(title or ''):
+        return True
+    return bool(_CORR_OPEN.search((text or '')[:400]))
+
+_GREETING = {'en': re.compile(r'^\s*good\s+(?:morning|afternoon|evening)[\s,.!]+', re.I)}
+
+def strip_greeting(text, lang='en'):
+    """Remove a stray greeting ('Good evening.', 'Good morning,') from the narrator's own opening words.
+    Only the very start of the paragraph is touched, never quoted or later text. Nothing is stripped
+    when no greeting matches, so ordinary openings pass through unchanged."""
+    pat = _GREETING.get(lang)
+    if not pat:
+        return text
+    out = pat.sub('', text, count=1).lstrip()
+    return out if out else text
+

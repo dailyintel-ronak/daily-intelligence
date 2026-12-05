@@ -36,9 +36,13 @@ def choose(stories, cap):
             if len([c for c in chosen if c[0] == gid]) >= n: break
             txt = ''
             for it in s['items'][:3]:
-                txt = article_text(it['url'])
-                if len(txt) > 700: src = it; break
-            if len(txt) <= 700 or not _is_news(txt, src['title']): continue
+                cand = article_text(it['url'])
+                if len(cand) <= 700: continue
+                if not _is_news(cand, it['title']): continue
+                if quality.is_correction_notice(it['title'], cand):
+                    print('skipping correction/notice item:', it['title'][:60], flush=True); continue
+                src = it; txt = cand; break
+            if not txt: continue
             if any(quality.same_event(src['title'] + ' ' + txt[:800], c[2]['title'] + ' ' + c[3][:800]) for c in chosen):
                 print('dedupe: same event as an earlier pick, skipping:', src['title'][:60], flush=True); continue
             chosen.append((gid, s, src, txt)); used.add(s['id'])
@@ -67,7 +71,7 @@ def _parse(raw, base=None):
     for lang in ('en', 'hi', 'gu'):
         m = re.search(r'(?m)^\s*%s:\s*(.+)$' % lang.upper(), raw)
         if not m or len(m.group(1).split()) < 20: raise RuntimeError('bad format ' + lang)
-        t = m.group(1); rng = {'en': 'A-Za-z', 'hi': '\u0900-\u097f', 'gu': '\u0a80-\u0aff'}[lang]
+        t = quality.strip_greeting(m.group(1), lang); rng = {'en': 'A-Za-z', 'hi': '\u0900-\u097f', 'gu': '\u0a80-\u0aff'}[lang]
         if len(re.findall('[%s]' % rng, t)) < 0.6 * len(re.findall(r'[^\W\d_]', t)): raise RuntimeError('wrong script for ' + lang)
         if known is not None:
             bad = [n for n in _nums(t) if n not in known and not (n.isdigit() and int(n) <= 12) and n.rstrip('0.') not in known]
@@ -75,7 +79,7 @@ def _parse(raw, base=None):
             if lang == 'en':
                 fe = quality.foreign_entities(t, base)
                 if len(fe) >= 2: raise RuntimeError('off-source entities: ' + ','.join(fe[:5]))
-        out[lang] = [m.group(1).strip()]
+        out[lang] = [t.strip()]
     time.sleep(8)
     return out
 def main():

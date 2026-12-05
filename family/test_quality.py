@@ -105,4 +105,25 @@ check('duration: matching number left alone', quality.fix_intro_minutes(en.repla
 no_phrase = "Good morning! This is your Daily Intelligence. 7 stories."
 check('duration: no phrase means no change', quality.fix_intro_minutes(no_phrase, 'en', 4) == no_phrase)
 
+
+# correction/notice filter: real titles from the live Nature feed (Dec 5 2026)
+check('skip: Author Correction label', quality.is_correction_notice('Author Correction: Delayed electron-hole recombination in a pseudo-direct semiconductor'))
+check('skip: Author Correction (COVID)', quality.is_correction_notice('Author Correction: Virus reactivation in acute and long COVID-19'))
+check('skip: Editorial Expression of Concern', quality.is_correction_notice('Editorial Expression of Concern: The prolyl isomerase Pin1 reveals a mechanism to control p53 functions'))
+check('skip: Correction to:', quality.is_correction_notice('Correction to: Nature volume 645, page 112 (2026)'))
+check('skip: Retraction Note:', quality.is_correction_notice('Retraction Note: Structured light from a metasurface'))
+check('skip: Erratum:', quality.is_correction_notice('Erratum: Habitat loss in the Western Ghats'))
+check('skip: body identifies itself as a correction', quality.is_correction_notice('Structural basis of ion transport', 'In this Author Correction, the authors fix an error in Figure 3 of the original paper.'))
+check('keep: news ABOUT corrections (no colon after label)', not quality.is_correction_notice('Corrections to the scientific record need to be meaningful and timely, but not rushed'))
+check('keep: valid research story', not quality.is_correction_notice('Photochemical isomerization of alkyl pyridines', 'Researchers report a new light-driven reaction that converts pyridines with high yield. The team says the method could help drug discovery.'))
+check('keep: reporting that mentions a retraction deep in the text', not quality.is_correction_notice('Study confirms gene link to heart disease', 'The new results support earlier findings. The original 2019 paper on the topic was retracted after questions about its data, but two independent teams have since reproduced the effect.'))
+
+# narrator greeting strip: only the narrator opening, never quoted or later text
+check('strip: Good evening opening', quality.strip_greeting('Good evening. Today we talk about trade talks in Islamabad.') == 'Today we talk about trade talks in Islamabad.')
+check('strip: Good morning with comma', quality.strip_greeting('Good morning, here is the news about the monsoon.') == 'here is the news about the monsoon.')
+check('keep: no greeting', quality.strip_greeting('The Sensex rose on Friday after the rate decision.') == 'The Sensex rose on Friday after the rate decision.')
+check('keep: greeting inside quoted text', quality.strip_greeting('The minister said "good morning to all" before announcing the plan.') == 'The minister said "good morning to all" before announcing the plan.')
+check('keep: greeting later in paragraph', quality.strip_greeting('Markets rose. Good evening was how the anchor signed off.') == 'Markets rose. Good evening was how the anchor signed off.')
+check('keep: unknown language passes through', quality.strip_greeting('Good evening. कुछ समाचार।', 'hi') == 'Good evening. कुछ समाचार।')
+
 print('all tests passed')
