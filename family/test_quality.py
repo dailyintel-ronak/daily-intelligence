@@ -124,6 +124,8 @@ check('strip: Good morning with comma', quality.strip_greeting('Good morning, he
 check('keep: no greeting', quality.strip_greeting('The Sensex rose on Friday after the rate decision.') == 'The Sensex rose on Friday after the rate decision.')
 check('keep: greeting inside quoted text', quality.strip_greeting('The minister said "good morning to all" before announcing the plan.') == 'The minister said "good morning to all" before announcing the plan.')
 check('keep: greeting later in paragraph', quality.strip_greeting('Markets rose. Good evening was how the anchor signed off.') == 'Markets rose. Good evening was how the anchor signed off.')
+check('strip: greeting with family address', quality.strip_greeting('Good morning, family. Today we look at the markets.') == 'Today we look at the markets.')
+check('strip: greeting with everyone', quality.strip_greeting('Good morning everyone. Here is the news.') == 'Here is the news.')
 check('keep: unknown language passes through', quality.strip_greeting('Good evening. कुछ समाचार।', 'hi') == 'Good evening. कुछ समाचार।')
 
 print('all tests passed')
