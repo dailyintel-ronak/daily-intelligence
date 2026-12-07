@@ -1,31 +1,79 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f0e4"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>Daily Intelligence</title>
+<meta name="theme-color" content="#f7f2e7"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>Daily Intelligence</title>
 <style>
-:root{--bg:#f6f0e4;--tx:#1f2a37;--card:#fffaf0;--card2:#e8f0e4;--ac:#2f6f62;--ac2:#245a4f;--mut:#566170;--bd:#d9cfb8;--on:#fff}
-body.dark{--bg:#14202a;--tx:#f2efe6;--card:#1f2e3a;--card2:#24402f;--ac:#5fb59f;--ac2:#7cc9b4;--mut:#b4bfca;--bd:#38505f;--on:#10201b}
+/* Design v2: hierarchy of importance, one modular type scale, 8px spacing, WCAG-checked colours */
+:root{
+ --bg:#f7f2e7; --tx:#1c2733; --card:#fffdf7; --card2:#e9f1e6;
+ --ac:#2b6a5e; --ac2:#205247; --mut:#4f5b68; --bd:#d8cdb5; --on:#ffffff;
+ --r1:16px; --r2:14px; --r3:28px;
+}
+body.dark{
+ --bg:#141f29; --tx:#f1eee5; --card:#1d2c38; --card2:#233c33;
+ --ac:#63b3a2; --ac2:#82c9b8; --mut:#b0bcc7; --bd:#3a4f5c; --on:#0e1c17;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,'Noto Sans Devanagari','Noto Sans Gujarati',sans-serif;background:var(--bg);color:var(--tx);font-size:calc(20px*var(--fs,1));line-height:1.6}
-main{max-width:640px;margin:0 auto;padding:16px 16px 70px}
-header{display:flex;align-items:center;gap:10px;padding:6px 0 10px}header .lg{width:46px;height:46px;border-radius:14px;background:var(--ac);color:var(--on);display:grid;place-items:center;font-size:26px;font-weight:700}
-header b{font-size:1.15em;display:block;line-height:1.2}header small{color:var(--mut);font-size:.8em}header .sp{flex:1}
-h1{font-size:1.7em;margin:8px 0;line-height:1.25}h2{font-size:1.25em;margin:20px 0 8px}
-button{font:inherit;min-height:56px;padding:12px 18px;margin:6px 0;width:100%;border:2px solid transparent;border-radius:18px;background:var(--ac);color:var(--on);font-weight:700;cursor:pointer}
-button:active{transform:scale(.98);filter:brightness(.9)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #e0a100;outline-offset:2px}
-button.alt{background:var(--card);color:var(--tx);border-color:var(--bd)}button.on{background:var(--ac);color:var(--on);border-color:var(--ac2)}
-button.sm{width:auto;min-height:48px;padding:8px 16px;font-size:.85em}
+body{margin:0;font-family:system-ui,'Noto Sans Devanagari','Noto Sans Gujarati',sans-serif;
+ background:var(--bg);color:var(--tx);font-size:calc(20px*var(--fs,1));line-height:1.65}
+main{max-width:640px;margin:0 auto;padding:16px 20px 72px}
+
+/* header: quiet chrome, brand first */
+header{display:flex;align-items:center;gap:12px;padding:8px 0 16px}
+header .lg{width:44px;height:44px;border-radius:12px;background:var(--ac);color:var(--on);
+ display:grid;place-items:center;font-size:24px;font-weight:700;flex:none}
+header b{font-size:1.05em;display:block;line-height:1.25}
+header small{color:var(--mut);font-size:.75em}
+header .sp{flex:1}
+
+/* type scale: one screen title, quiet section labels, one body size */
+h1{font-size:1.35em;line-height:1.25;margin:8px 0 16px;font-weight:800}
+h2{font-size:.95em;margin:32px 0 8px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+.note{color:var(--mut);font-size:.8em;line-height:1.5}
+
+/* buttons: one primary per screen, quiet secondary, 48px+ targets, 8px gaps */
+button{font:inherit;font-size:.82em;min-height:52px;padding:12px 16px;margin:4px 0;width:100%;
+ border:2px solid transparent;border-radius:var(--r2);background:var(--ac);color:var(--on);
+ font-weight:700;cursor:pointer;line-height:1.3}
+button:active{transform:scale(.98);filter:brightness(.92)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d99a00;outline-offset:2px}
+@supports not selector(:focus-visible){button:focus,input:focus,summary:focus{outline:3px solid #d99a00;outline-offset:2px}}
+button.alt{background:var(--card);color:var(--tx);border-color:var(--bd);font-weight:600}
+button.on{background:var(--ac);color:var(--on);border-color:var(--ac2);font-weight:800}
+button.sm{width:auto;min-height:48px;padding:8px 16px;font-size:.7em}
 .row{display:flex;gap:8px}.row>button{flex:1;width:auto}
-.card{background:var(--card);border:2px solid var(--bd);border-radius:24px;padding:16px 18px;margin:12px 0}
-.hero{background:var(--card2);border-color:var(--ac)}.hero .big{font-size:1.25em;font-weight:700}
-.note{color:var(--mut);font-size:.8em}.badge{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--card);border:1px solid var(--bd);font-size:.75em;margin-top:4px}
-details.grp{background:var(--card);border:2px solid var(--bd);border-radius:24px;margin:10px 0;padding:0 14px}summary{font-weight:700;font-size:1.1em;padding:16px 4px;cursor:pointer;min-height:56px}
-details.grp button{margin:4px 0 8px}
-input[type=password],input[type=text]{font:inherit;width:100%;padding:16px;border-radius:16px;border:2px solid var(--bd);background:var(--card);color:var(--tx);margin:8px 0}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r1);
+ padding:16px 20px;margin:16px 0}
+/* the hero: the one important thing on home */
+.hero{background:var(--card2);border:2px solid var(--ac);border-radius:20px;margin:16px 0 24px}
+.hero .big{font-size:1.3em;font-weight:800;line-height:1.3;margin:2px 0}
+.hero #listen{min-height:64px;font-size:.95em;border-radius:18px;margin-top:12px}
+.hero .row{margin-top:4px}
+.badge{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--card);
+ border:1px solid var(--bd);font-size:.75em;margin-top:4px}
+
+/* topic groups */
+details.grp{background:var(--card);border:1px solid var(--bd);border-radius:var(--r1);
+ margin:12px 0;padding:0 16px}
+summary{font-weight:700;font-size:1em;padding:14px 4px;cursor:pointer;min-height:52px}
+details.grp button{margin:4px 0 12px}
+
+input[type=password],input[type=text]{font:inherit;width:100%;padding:16px;border-radius:var(--r2);
+ border:2px solid var(--bd);background:var(--card);color:var(--tx);margin:8px 0}
+
+/* player: play first, progress second, transcript third */
 #au{display:none}
-.pl{background:var(--card2);border:2px solid var(--ac);border-radius:28px;padding:16px;margin:12px 0}
-.pl .t{font-weight:700;font-size:1.05em}.pl .ctl{display:flex;gap:8px;align-items:center;margin:10px 0}
-.pl .ctl button{margin:0;flex:1}.pl #pp2{flex:2;min-height:84px;font-size:1.4em;border-radius:42px}
-input[type=range]{width:100%;height:44px;accent-color:var(--ac)}.tm{display:flex;justify-content:space-between;font-weight:700}
-.para{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:6px 18px;margin:10px 0}
+.pl{background:var(--card2);border:2px solid var(--ac);border-radius:var(--r3);
+ padding:20px;margin:16px 0 24px}
+.pl .t{font-weight:800;font-size:1.15em;line-height:1.3}
+.pl .ctl{display:flex;gap:12px;align-items:center;margin:16px 0 8px}
+.pl .ctl button{margin:0;flex:1;font-size:.75em;padding:8px 6px}
+.pl #pp2{flex:2;min-height:84px;font-size:1.05em;border-radius:44px}
+input[type=range]{width:100%;height:48px;accent-color:var(--ac)}
+.tm{display:flex;justify-content:space-between;font-weight:700;font-size:.8em;color:var(--mut)}
+.para{background:var(--card);border:1px solid var(--bd);border-radius:var(--r1);
+ padding:10px 20px;margin:12px 0;line-height:1.65}
+.para p{margin:8px 0}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){button{transition:transform .08s}}
 </style></head><body><main>
@@ -35,10 +83,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ac)}.tm{display:flex
 <section id="setup" hidden><h1 id="t_setup"></h1><input id="pw" type="password" placeholder="Family key" autocomplete="off" aria-label="Family key"><button class="alt" id="sh" type="button"></button><button id="go"></button></section>
 <section id="home" hidden>
  <h1 id="welcome"></h1>
- <div class="row" id="langs" role="group" aria-label="Language"></div>
- <div class="row" id="modes" role="group" aria-label="Edition"></div>
  <div class="card hero"><div class="note" id="edl"></div><div class="note" id="mnote" role="status"></div><div class="big" id="tb"></div><div id="dur" class="note"></div><button id="listen"></button><div class="row"><button class="alt" id="vm"></button><button class="alt" id="vf"></button></div></div>
  <div id="mini" class="card" hidden><div class="note" id="minit"></div><button class="alt" id="back2pl"></button></div>
+ <div class="row" id="modes" role="group" aria-label="Edition"></div>
+ <div class="row" id="langs" role="group" aria-label="Language"></div>
  <h2 id="t_exp"></h2><div id="grps"></div>
  <button class="alt" id="arch"></button>
  <h2 id="t_set"></h2><div class="row"><button class="alt" id="sm"></button><button class="alt" id="sp"></button></div><button class="alt" id="lock"></button>
