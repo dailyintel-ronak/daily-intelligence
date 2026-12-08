@@ -140,7 +140,11 @@ def is_correction_notice(title, text=''):
         return True
     return bool(_CORR_OPEN.search((text or '')[:400]))
 
-_GREETING = {'en': re.compile(r'^\s*good\s+(?:morning|afternoon|evening)(?:\s*[,]?\s*(?:family|everyone|friends|all))?[\s,.!]+', re.I)}
+_GREETING = {
+ 'en': re.compile(r'^\s*(?:good\s+(?:morning|afternoon|evening|day)|hello|hi|hey|namaste|namaskar)\b(?:\s*[,]?\s*(?:family|everyone|friends|all|listeners|dear\s+listeners))?[\s,.!]+', re.I),
+ 'hi': re.compile(r'^\s*(?:नमस्ते|नमस्कार|सुप्रभात|शुभ\s*प्रभात)(?:\s*[,]?\s*(?:दोस्तों|परिवार|सभी))?[\s,.!।]+'),
+ 'gu': re.compile(r'^\s*(?:નમસ્તે|નમસ્કાર|સુપ્રભાત)(?:\s*[,]?\s*(?:મિત્રો|પરિવાર|બધા))?[\s,.!]+'),
+}
 
 def strip_greeting(text, lang='en'):
     """Remove a stray greeting ('Good evening.', 'Good morning,') from the narrator's own opening words.
