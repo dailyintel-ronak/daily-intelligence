@@ -72,10 +72,13 @@ def main():
             for g,paras in sets:
                 if g!='all': items[f'{g}_{l}']={'paras':paras}
                 if g=='all': continue   # built after the genre sets so the intro can state the real length
+                gsecs=0.0
                 for v in 'mf':
                     o=f'{tmp}/{g}_{l}_{v}.mp3'; audio(paras,VOICES[v][l],o,tmp)
+                    gsecs=max(gsecs,_duration(o))
                     items[f'{g}_{l}'][f'audio_{v}']=put(f'{g}_{l}_{v}',open(o,'rb').read())
                     print('audio',g,l,v,flush=True)
+                items[f'{g}_{l}']['secs']=round(gsecs,1)   # measured length, so the app can show it instead of guessing from words
             allmp3={}
             for v in 'mf':
                 o=f'{tmp}/all_{l}_{v}.mp3'; audio(full,VOICES[v][l],o,tmp); allmp3[v]=o
@@ -86,6 +89,8 @@ def main():
                 full[0]=fixed; items[f'all_{l}']['paras']=full
                 for v in 'mf':
                     o=f'{tmp}/all_{l}_{v}_fix.mp3'; audio(full,VOICES[v][l],o,tmp); allmp3[v]=o
+            if fixed!=full[0]: secs=max(_duration(allmp3[v]) for v in 'mf')
+            items[f'all_{l}']['secs']=round(secs,1)   # measured length, same number the intro states
             for v in 'mf':
                 items[f'all_{l}'][f'audio_{v}']=put(f'all_{l}_{v}',open(allmp3[v],'rb').read())
                 print('audio','all',l,v,flush=True)

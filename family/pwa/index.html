@@ -137,7 +137,7 @@ function labels(){document.documentElement.lang=L;document.documentElement.style
 function ppl(){$('pp2').textContent=au.paused?'\u25B6  '+(au.currentTime>1?t('resume'):t('listen')):'\u275A\u275A  '+t('pause');$('pp2').setAttribute('aria-label',$('pp2').textContent)}
 function spl(){au.playbackRate=SPD[SI];au.defaultPlaybackRate=SPD[SI];$('spd').textContent=t('speed')+' '+SPD[SI]+'x'}
 function words(a){return a.join(' ').split(/\s+/).length}
-function est(it){return it&&it.paras?Math.max(1,Math.round(words(it.paras)/150)):0}
+function est(it){if(!it)return 0;if(it.secs>0)return Math.max(1,Math.round(it.secs/60));return it.paras?Math.max(1,Math.round(words(it.paras)/150)):0}
 async function boot(){const pw=localStorage.getItem('k');if(!pw){show('setup');labels();return}
  if(!await start(pw)){$('msg').textContent=navigator.onLine?t('wrong'):t('offline');show('setup');labels();return}
  DAY=IDX.days[0];home()}
